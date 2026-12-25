@@ -1,4 +1,4 @@
-/// The three tabs and the dock beneath them. Each tab keeps its own
+/// The tabs and the dock beneath them. Each tab keeps its own
 /// navigator, so the dock stays put while you go deeper (a manga, its
 /// words, a flash-card run) and each tab remembers where you were. The
 /// reader is pushed above all of it, full screen.
@@ -7,10 +7,21 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../simulation/simulation_tab.dart';
 import '../theme.dart';
 import 'collections_screen.dart';
 import 'home_screen.dart';
 import 'study_screen.dart';
+
+/// Each tab: its root screen, and its dock icon and label.
+const tabs = <(Widget, IconData, String)>[
+  (HomeScreen(), Icons.home_outlined, 'Library'),
+  (CollectionsScreen(), Icons.chat_bubble_outline_rounded, 'Words'),
+  (StudyScreen(), Icons.inventory_2_outlined, 'Study'),
+  // tk-6dc5: everything for it is in lib/simulation/. Removing this line
+  // takes the tab out.
+  (SimulationTab(), Icons.view_in_ar_outlined, 'Simulation'),
+];
 
 class Shell extends StatefulWidget {
   const Shell({super.key});
@@ -21,13 +32,11 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _tab = 0;
-  final _keys = List.generate(3, (_) => GlobalKey<NavigatorState>());
+  final _keys = List.generate(
+    tabs.length,
+    (_) => GlobalKey<NavigatorState>(),
+  );
 
-  static const _roots = <Widget>[
-    HomeScreen(),
-    CollectionsScreen(),
-    StudyScreen(),
-  ];
 
   void _select(int i) {
     if (i == _tab) {
@@ -57,12 +66,12 @@ class _ShellState extends State<Shell> {
         body: IndexedStack(
           index: _tab,
           children: [
-            for (var i = 0; i < 3; i++)
+            for (var i = 0; i < tabs.length; i++)
               HeroControllerScope.none(
                 child: Navigator(
                   key: _keys[i],
                   onGenerateRoute: (_) =>
-                      MaterialPageRoute(builder: (_) => _roots[i]),
+                      MaterialPageRoute(builder: (_) => tabs[i].$1),
                 ),
               ),
           ],
@@ -79,11 +88,6 @@ class Dock extends StatelessWidget {
   final int index;
   final ValueChanged<int> onSelect;
 
-  static const _icons = [
-    (Icons.home_outlined, 'Library'),
-    (Icons.chat_bubble_outline_rounded, 'Words'),
-    (Icons.inventory_2_outlined, 'Study'),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -99,9 +103,9 @@ class Dock extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              for (var i = 0; i < _icons.length; i++)
+              for (var i = 0; i < tabs.length; i++)
                 Tooltip(
-                  message: _icons[i].$2,
+                  message: tabs[i].$3,
                   child: InkResponse(
                     onTap: () => onSelect(i),
                     radius: 30,
@@ -114,7 +118,7 @@ class Dock extends StatelessWidget {
                         color: i == index ? Colors.white : Colors.transparent,
                       ),
                       child: Icon(
-                        _icons[i].$1,
+                        tabs[i].$2,
                         color: i == index ? Colors.black : Colors.white,
                         size: 26,
                       ),
