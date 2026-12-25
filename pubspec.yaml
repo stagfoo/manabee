@@ -73,6 +73,9 @@ flutter:
     - assets/sentences/
     - assets/kanji/
     - assets/sounds/
+    # The Simulation tab's critters, rendered from the 3D critter by
+    # tool/render_sim_critters.mjs (tk-6dc5).
+    - assets/simulation/
 
   fonts:
     # Bundled rather than fetched with google_fonts: the reader works offline,
