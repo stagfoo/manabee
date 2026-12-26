@@ -77,8 +77,8 @@ flutter:
     - assets/sentences/
     - assets/kanji/
     - assets/sounds/
-    # The example immersion pack (tk-5c22): CC0 photos and their notes.
-    - assets/packs/getting_around/
+    # The free immersion pack (tk-5c22): CC0 photos and their notes.
+    - assets/packs/body/
 
   fonts:
     # Bundled rather than fetched with google_fonts: the reader works offline,

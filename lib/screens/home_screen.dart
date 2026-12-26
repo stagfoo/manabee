@@ -61,16 +61,16 @@ class _HomeScreenState extends State<HomeScreen> {
           emoji: '📚',
           title: 'Your shelf is empty',
           body:
-              'Start with the example pack: real signs, ticket machines and '
-              'a menu from Japan, every word already noted. Or bring your '
-              'own: photos or a .cbz, then read it, OCR the text, and turn '
-              'the words into flash cards.',
+              'Start with the free pack: the body, on old statues and a '
+              'shop sign from Japan, every word already noted. Or bring '
+              'your own: photos or a .cbz, then read it, OCR the text, and '
+              'turn the words into flash cards.',
           action: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               LimeButton(
                 key: const ValueKey('add-example-pack'),
-                label: 'Try the example pack',
+                label: 'Try the free pack: the body',
                 onPressed: _adding ? null : _addExample,
               ),
               const SizedBox(height: 10),
@@ -170,8 +170,8 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
               child: GhostButton(
                 key: const ValueKey('add-example-pack'),
-                label: 'Add the example pack: signs, tickets and a menu',
-                icon: Icons.signpost_outlined,
+                label: 'Add the free pack: the body',
+                icon: Icons.accessibility_new_rounded,
                 onPressed: _adding ? null : _addExample,
               ),
             ),

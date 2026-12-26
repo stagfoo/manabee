@@ -51,7 +51,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.chat_bubble_outline_rounded).last);
     await tester.pumpAndSettle();
     // An empty Words tab offers a commonplace book to start.
-    expect(find.text('Commonplace book'), findsOneWidget);
+    expect(find.text('Word list'), findsOneWidget);
   });
 
   testWidgets('a manga shows on the shelf with its progress', (tester) async {

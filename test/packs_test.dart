@@ -67,7 +67,7 @@ void main() {
 
   test('pack.json names the same id as the code', () async {
     final j = jsonDecode(
-      await rootBundle.loadString('assets/packs/getting_around/pack.json'),
+      await rootBundle.loadString('assets/packs/body/pack.json'),
     ) as Map<String, dynamic>;
     expect(j['id'], ImmersionPack.example.id);
   });

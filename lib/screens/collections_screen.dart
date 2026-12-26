@@ -26,7 +26,7 @@ class CollectionsScreen extends StatelessWidget {
             children: [
               ListTile(
                 leading: const Icon(Icons.edit_note_rounded, color: C.lime),
-                title: const Text('Empty commonplace book'),
+                title: const Text('Empty word list'),
                 subtitle: const Text('Add words yourself from the dictionary'),
                 onTap: () => Navigator.pop(context, ''),
               ),
@@ -91,12 +91,12 @@ class CollectionsScreen extends StatelessWidget {
   Future<void> _emptyBook(BuildContext context) async {
     final title = await promptText(
       context,
-      title: 'New commonplace book',
+      title: 'New word list',
       hint: 'Days of the week, food, words from a song…',
       action: 'Create',
     );
     if (title == null || !context.mounted) return;
-    final name = title.trim().isEmpty ? 'Commonplace book' : title.trim();
+    final name = title.trim().isEmpty ? 'Word list' : title.trim();
     final book = AppScope.read(context).addCommonplaceBook(name);
     Navigator.of(context)
         .push(MaterialPageRoute(builder: (_) => WordsScreen(mangaId: book.id)));
@@ -166,13 +166,13 @@ class _NewBookTile extends StatelessWidget {
                 const Icon(Icons.add_rounded, size: 44, color: C.lime),
                 const SizedBox(height: 8),
                 Text(
-                  'Commonplace book',
+                  'Word list',
                   textAlign: TextAlign.center,
                   style: T.bodyLg.copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Your own word list, or a JLPT pack',
+                  'Your own, or a JLPT level',
                   textAlign: TextAlign.center,
                   style: T.bodyMd.copyWith(color: C.textDim, fontSize: 12),
                 ),

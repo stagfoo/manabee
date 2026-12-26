@@ -106,7 +106,7 @@ void main() {
     expect(find.text('2 chosen'), findsOneWidget);
     await tester.tap(find.text('Move to…'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('New commonplace book…'));
+    await tester.tap(find.text('New word list…'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'Animals & time');
     await tester.tap(find.text('Create'));
