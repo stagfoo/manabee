@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import '../core/diary_check.dart';
 import '../core/scan.dart';
 import '../models.dart';
+import '../services/jisho.dart';
 import '../services/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -365,6 +366,8 @@ class _DiaryEntryScreenState extends State<DiaryEntryScreen> {
                 results = found;
                 problem = found.isEmpty ? 'Nothing found for "$q".' : null;
               });
+            } on LookupException catch (e) {
+              setSheet(() => problem = e.message);
             } on Exception catch (_) {
               setSheet(
                 () => problem =

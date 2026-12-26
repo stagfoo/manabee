@@ -1,8 +1,11 @@
 # manabee 🐝
 
-Read Japanese manga, OCR the speech bubbles, write your own translation on the
-page, and turn the words into flash cards and games. Android, Flutter, personal
-sideload. Design: `DESIGN.md` and `ui-design/`.
+Learn Japanese from real Japanese. Manabee is becoming an immersion-packs app:
+packs of everyday Japanese (station boards, konbini labels, menus) translated
+by people and read offline. Today it reads the Japanese you photograph or
+import, on the device; tap a word for its reading and meaning, and turn the
+words into flash cards and games. Android, Flutter. Design: `DESIGN.md` and
+`ui-design/`.
 
 applicationId: **`com.manabee.manabee`** (org + name default — a regenerated
 `android/` folder gets it right on its own).
@@ -83,6 +86,24 @@ applicationId: **`com.manabee.manabee`** (org + name default — a regenerated
 - Japanese text-to-speech using the phone's own voice, adjustable speed
 - **Listen mode**: the deck as an audio playlist — each word in Japanese, a pause to recall it (adjustable "think time"), the meaning in English, a soft chime, next. Built on the learning research: **retrieval** (a pause to recall before the answer; meaning-first for the harder recall), **weakest first** (forgotten and still-learning words, then new, then reviews, learned last — or shuffled, or as saved), **graduated-interval repeats** (Pimsleur: new and weak words come back 2 items later, then 6 after that), **adaptive pause** (more think time for new words, less for learned ones), **interleaving** (shuffled, and reshuffled each loop), and **context** (the manga sentence a word came from, after it). Options in a sheet (⚙): think time, playlist order, chime before/after, Japanese or meaning first, say meaning, Japanese twice, loop, repeats, adaptive pause, sentence. Practice only; it doesn't move the flash-card schedule
 - Everything stored on-device in one JSON file; the dictionary is offline too, and only searching by English meaning goes online
+
+## App shelf
+
+Manabee is one of the Stagfoo shelf apps: offline first, no account, no ads,
+no tracking.
+
+- Website: [stagfoo.com/manabee](https://stagfoo.com/manabee), built from
+  `docs/site/` by the stagfoo-shop subsites build.
+- Privacy policy: [stagfoo.com/manabee/privacy](https://stagfoo.com/manabee/privacy).
+- Feedback: [stagfoo.com/manabee/feedback](https://stagfoo.com/manabee/feedback),
+  which writes an email in your own mail app. The app links out to it and
+  never sends anything itself.
+- Internet: only for searching by English meaning on jisho.org, and only once
+  **Search in English online** is switched on in Settings (it starts off).
+  Japanese lookups, OCR, flash cards and games all work offline.
+- Camera and microphone: asked for the first time you photograph pages or
+  record yourself shadowing. Photos and recordings stay on the phone.
+- Play listing drafts: `docs/play/`, which the website build leaves out.
 
 ## Install
 

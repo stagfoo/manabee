@@ -1,7 +1,10 @@
-/// Reading direction, speech speed, and where the data comes from.
+/// Reading direction, speech speed, online search, and where the data
+/// comes from; links to the website, privacy policy, feedback and
+/// manifesto.
 library;
 
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../services/speech.dart';
 import '../theme.dart';
@@ -92,6 +95,46 @@ class SettingsScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
+          Text('ONLINE', style: T.monoSm),
+          const SizedBox(height: 8),
+          _Card(
+            children: [
+              SwitchListTile(
+                value: s.onlineSearch,
+                onChanged: (v) {
+                  s.onlineSearch = v;
+                  lib.changed();
+                },
+                title: Text('Search in English online', style: T.bodyLg),
+                subtitle: Text(
+                  'Sends the English you type to jisho.org to find the '
+                  'Japanese word. Off: nothing leaves your phone, and '
+                  'Japanese lookups still work offline.',
+                  style: T.bodyMd.copyWith(color: C.textDim),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text('MANABEE', style: T.monoSm),
+          const SizedBox(height: 8),
+          const _Card(
+            children: [
+              _Link('Manabee website', 'stagfoo.com/manabee', siteUrl),
+              _Link(
+                'Send feedback',
+                'Opens a form in your browser',
+                feedbackUrl,
+              ),
+              _Link('Privacy policy', 'Opens in your browser', privacyUrl),
+              _Link(
+                'The Stagfoo manifesto',
+                'How these apps are made',
+                manifestoUrl,
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
           Text('ABOUT', style: T.monoSm),
           const SizedBox(height: 8),
           _Card(
@@ -104,7 +147,8 @@ class SettingsScreen extends StatelessWidget {
                   'offline — © the Electronic Dictionary Research and '
                   'Development Group, CC BY-SA 4.0 — with JLPT levels from '
                   'open-anki-jlpt-decks (MIT). Searching by English meaning '
-                  'goes to jisho.org.\n\n'
+                  'goes to jisho.org, only with Search in English online '
+                  'switched on.\n\n'
                   'Kanji Chain builds kanji from KanjiVG (© Ulrich Apel, '
                   'CC BY-SA 3.0) with meanings and readings from KANJIDIC '
                   '(EDRDG, CC BY-SA 4.0).\n\n'
@@ -126,6 +170,37 @@ class SettingsScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+const siteUrl = 'https://stagfoo.com/manabee';
+const privacyUrl = 'https://stagfoo.com/manabee/privacy';
+const feedbackUrl = 'https://stagfoo.com/manabee/feedback';
+const manifestoUrl = 'https://stagfoo.com/manifesto/';
+
+/// A row that opens [url] in the browser, marked with the external-link
+/// icon so it's clear the app hands over to the web.
+class _Link extends StatelessWidget {
+  const _Link(this.title, this.subtitle, this.url);
+
+  final String title;
+  final String subtitle;
+  final String url;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    title: Text(title, style: T.bodyLg),
+    subtitle: Text(subtitle, style: T.bodyMd.copyWith(color: C.textDim)),
+    trailing: const Icon(Icons.open_in_new_rounded, size: 18, color: C.text),
+    onTap: () async {
+      final ok = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+      if (!ok && context.mounted) {
+        toast(context, 'No browser found. Visit $url');
+      }
+    },
+  );
 }
 
 class _Card extends StatelessWidget {

@@ -29,7 +29,12 @@ Future<void> main() async {
   final library = Library(FileStorage(docs.path));
   await library.load();
   Speech.instance.rate = library.settings.speechRate;
-  runApp(ManabeeApp(library: library, dictionary: AppDictionary()));
+  runApp(
+    ManabeeApp(
+      library: library,
+      dictionary: AppDictionary(online: () => library.settings.onlineSearch),
+    ),
+  );
 }
 
 class ManabeeApp extends StatelessWidget {

@@ -12,7 +12,7 @@
          the page camera opens; photos stay on the phone. -->
     <uses-permission android:name="android.permission.CAMERA"/>
     <application
-        android:label="manabee"
+        android:label="Manabee"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -57,6 +57,12 @@
              it finds none and every "play audio" does nothing. -->
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
+        <!-- url_launcher has to see a browser on Android 11+ to open
+             Settings' links (website, privacy policy, feedback, manifesto). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
         </intent>
     </queries>
 </manifest>
