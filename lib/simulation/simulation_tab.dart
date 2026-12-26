@@ -1,12 +1,12 @@
 /// The Simulation tab: "Where is Ari-kun?", a spatial-language mini-game
-/// with two 3D critters (tk-6dc5).
+/// in a live 3D scene with two critters (tk-6dc5, tk-155c).
 ///
 /// Everything for it lives in lib/simulation/. The shell registers it as
 /// one tab (lib/screens/shell.dart); taking that line out removes it and
 /// touches nothing else.
 library;
 
-import 'dart:math';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 
@@ -14,7 +14,7 @@ import '../services/speech.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'relations.dart';
-import 'stage.dart';
+import 'sim_scene.dart';
 
 class SimulationTab extends StatefulWidget {
   const SimulationTab({super.key, this.seed});
@@ -27,70 +27,77 @@ class SimulationTab extends StatefulWidget {
 }
 
 class SimulationTabState extends State<SimulationTab>
-    with SingleTickerProviderStateMixin {
+    with WidgetsBindingObserver {
   late final RoundMaker _maker = RoundMaker(widget.seed);
   final _coverage = Coverage();
+  final _scene = SimSceneController();
   late Round _round;
+  StreamSubscription<void>? _movedSub;
 
   /// The round on screen, for tests.
   @visibleForTesting
   Round get round => _round;
   Relation? _picked;
 
-  late final AnimationController _move = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 750),
-  )..addListener(() => setState(() {}));
-  late Map<String, Spot> _from;
+  /// Someone is still walking to where this round puts them: the choices
+  /// wait until they're there.
+  bool _moving = true;
+  bool _onScreen = true, _appActive = true;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _round = _maker.make(_maker.next());
-    _from = _round.spots;
-    _move.value = 1;
+    _movedSub = _scene.moved.listen((_) {
+      if (mounted) setState(() => _moving = false);
+    });
+    _scene.place(_round.spots, instant: true);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // The shell turns tickers off on tabs that aren't showing; the scene
+    // stops drawing with them.
+    _onScreen = TickerMode.valuesOf(context).enabled;
+    _scene.setActive(_onScreen && _appActive);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appActive = state == AppLifecycleState.resumed;
+    _scene.setActive(_onScreen && _appActive);
   }
 
   @override
   void dispose() {
-    _move.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    _movedSub?.cancel();
+    _scene.dispose();
     super.dispose();
   }
 
-  /// Where everyone is right now: on the way from the last layout to this
-  /// one. The one asked about hops as it goes.
-  Map<String, Spot> get _now {
-    final t = Curves.easeInOut.transform(_move.value);
-    return {
-      for (final e in _round.spots.entries)
-        e.key: () {
-          final from = _from[e.key] ?? e.value;
-          final s = from.lerp(e.value, t);
-          if (e.key != _round.subject.id) return s;
-          final climb = (from.y - e.value.y).abs() > 0.5;
-          return Spot(s.x, s.z, s.y + sin(pi * t) * (climb ? 0.35 : 0.12));
-        }(),
-    };
-  }
-
   void _pick(Relation r) {
-    if (_picked != null) return;
+    if (_picked != null || _moving) return;
     setState(() {
       _picked = r;
       _coverage.record(_round.answer, correct: r == _round.answer);
     });
+    if (r == _round.answer) _scene.cheer([ari.id, maki.id]);
     Speech.instance.say(_round.sentence());
   }
 
   void _next() {
     setState(() {
-      _from = _now;
       _round = _maker.make(
         _maker.next(last: _round.answer, got: _coverage.got),
+        stay: _round.spots[maki.id],
       );
       _picked = null;
+      _moving = true;
     });
-    _move.forward(from: 0);
+    _scene.place(_round.spots);
   }
 
   @override
@@ -98,67 +105,70 @@ class SimulationTabState extends State<SimulationTab>
     final picked = _picked;
     final right = picked == _round.answer;
     return GridScaffold(
-      body: ListView(
+      // A column, not a list: a list would drop the scene (and restart the
+      // 3D) whenever it scrolled out of view.
+      body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-        children: [
-          Text('Where is Ari-kun?', style: T.headlineLg),
-          const SizedBox(height: 4),
-          Text(
-            'Ari-kun moves. Say where he is from Maki-chan.',
-            style: T.bodyMd.copyWith(color: C.textDim),
-          ),
-          const SizedBox(height: 12),
-          AspectRatio(
-            aspectRatio: 1,
-            child: SimStage(
-              key: const ValueKey('stage'),
-              spots: _now,
-              happy: picked != null && right && _move.isCompleted
-                  ? {ari.id, maki.id}
-                  : const {},
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('Where is Ari-kun?', style: T.headlineLg),
+            const SizedBox(height: 4),
+            Text(
+              'Ari-kun moves. Say where he is from Maki-chan.',
+              style: T.bodyMd.copyWith(color: C.textDim),
             ),
-          ),
-          const SizedBox(height: 12),
-          Text(_round.question, style: T.headlineMd, textAlign: TextAlign.center),
-          Text(
-            _round.prompt,
-            style: T.bodyLg.copyWith(color: C.textDim),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              for (final r in _round.choices) ...[
-                if (r != _round.choices.first) const SizedBox(width: 10),
-                Expanded(
-                  child: _Choice(
-                    relation: r,
-                    state: picked == null
-                        ? _ChoiceState.open
-                        : r == _round.answer
-                        ? _ChoiceState.right
-                        : r == picked
-                        ? _ChoiceState.wrong
-                        : _ChoiceState.idle,
-                    onTap: _move.isAnimating ? null : () => _pick(r),
-                  ),
-                ),
-              ],
-            ],
-          ),
-          if (picked != null) ...[
-            const SizedBox(height: 16),
-            _Feedback(round: _round, right: right),
+            const SizedBox(height: 12),
+            AspectRatio(
+              aspectRatio: 1,
+              child: SimScene(key: const ValueKey('scene'), controller: _scene),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              _round.question,
+              style: T.headlineMd,
+              textAlign: TextAlign.center,
+            ),
+            Text(
+              _round.prompt,
+              style: T.bodyLg.copyWith(color: C.textDim),
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 14),
-            LimeButton(
-              label: 'Next',
-              icon: Icons.arrow_forward_rounded,
-              onPressed: _next,
+            Row(
+              children: [
+                for (final r in _round.choices) ...[
+                  if (r != _round.choices.first) const SizedBox(width: 10),
+                  Expanded(
+                    child: _Choice(
+                      relation: r,
+                      state: picked == null
+                          ? _ChoiceState.open
+                          : r == _round.answer
+                          ? _ChoiceState.right
+                          : r == picked
+                          ? _ChoiceState.wrong
+                          : _ChoiceState.idle,
+                      onTap: _moving ? null : () => _pick(r),
+                    ),
+                  ),
+                ],
+              ],
             ),
+            if (picked != null) ...[
+              const SizedBox(height: 16),
+              _Feedback(round: _round, right: right),
+              const SizedBox(height: 14),
+              LimeButton(
+                label: 'Next',
+                icon: Icons.arrow_forward_rounded,
+                onPressed: _next,
+              ),
+            ],
+            const SizedBox(height: 22),
+            _CoverageRow(coverage: _coverage),
           ],
-          const SizedBox(height: 22),
-          _CoverageRow(coverage: _coverage),
-        ],
+        ),
       ),
     );
   }
@@ -196,7 +206,10 @@ class _Choice extends StatelessWidget {
             children: [
               Text(
                 relation.reading,
-                style: T.pill.copyWith(color: fg.withValues(alpha: 0.7), fontSize: 12),
+                style: T.pill.copyWith(
+                  color: fg.withValues(alpha: 0.7),
+                  fontSize: 12,
+                ),
               ),
               Text(
                 relation.word,
@@ -233,7 +246,9 @@ class _Feedback extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  right ? 'Yes!' : 'It\'s ${round.answer.word} (${round.answer.reading}).',
+                  right
+                      ? 'Yes!'
+                      : 'It\'s ${round.answer.word} (${round.answer.reading}).',
                   style: T.pill.copyWith(color: right ? C.mint : C.textDim),
                 ),
                 const SizedBox(height: 6),
@@ -241,9 +256,15 @@ class _Feedback extends StatelessWidget {
                   round.reading(),
                   style: T.bodyMd.copyWith(color: C.textDim, fontSize: 12),
                 ),
-                Text(round.sentence(), style: T.headlineMd.copyWith(fontSize: 19)),
+                Text(
+                  round.sentence(),
+                  style: T.headlineMd.copyWith(fontSize: 19),
+                ),
                 const SizedBox(height: 2),
-                Text(round.english(), style: T.bodyMd.copyWith(color: C.textDim)),
+                Text(
+                  round.english(),
+                  style: T.bodyMd.copyWith(color: C.textDim),
+                ),
               ],
             ),
           ),
@@ -282,7 +303,10 @@ class _CoverageRow extends StatelessWidget {
           children: [
             for (final r in Relation.values)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: got.contains(r) ? C.mint : C.surface,
                   borderRadius: BorderRadius.circular(99),

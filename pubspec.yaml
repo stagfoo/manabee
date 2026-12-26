@@ -59,6 +59,10 @@ dependencies:
   # the browser.
   url_launcher: ^6.3.2
 
+  # The Simulation tab's live 3D scene (tk-155c): a bundled three.js page,
+  # assets/simulation/scene.html, in a WebView. Nothing is loaded from the web.
+  webview_flutter: ^4.14.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -77,8 +81,8 @@ flutter:
     - assets/sentences/
     - assets/kanji/
     - assets/sounds/
-    # The Simulation tab's critters, rendered from the 3D critter by
-    # tool/render_sim_critters.mjs (tk-6dc5).
+    # The Simulation tab: its 3D scene (tool/build_sim_scene.mjs), the
+    # critters' genes, and a loading animation.
     - assets/simulation/
 
   fonts:

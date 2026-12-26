@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:manabee/simulation/relations.dart';
 import 'package:manabee/simulation/simulation_tab.dart';
-import 'package:manabee/simulation/stage.dart';
 
 import 'app_test.dart' show pump;
 
@@ -14,14 +13,23 @@ void main() {
       expect(relationOf(const Spot(0.2, 0.9), m), Relation.behind);
       expect(relationOf(const Spot(0, 0.5, 1), m), Relation.onTop);
       expect(relationOf(const Spot(0.5, 0.52), m), Relation.near);
-      expect(relationOf(const Spot(-0.9, 0.1), const Spot(0.8, 0.8)), Relation.far);
+      expect(
+        relationOf(const Spot(-0.9, 0.1), const Spot(0.8, 0.8)),
+        Relation.far,
+      );
     });
 
     test('in-between layouts say nothing rather than guess', () {
       const m = Spot(0, 0.5);
       expect(relationOf(const Spot(0.1, 0.62), m), isNull); // barely behind
-      expect(relationOf(const Spot(0.8, 0.5), m), isNull); // neither near nor far
-      expect(relationOf(const Spot(0.3, 0.5, 1), m), isNull); // floating, not on
+      expect(
+        relationOf(const Spot(0.8, 0.5), m),
+        isNull,
+      ); // neither near nor far
+      expect(
+        relationOf(const Spot(0.3, 0.5, 1), m),
+        isNull,
+      ); // floating, not on
     });
 
     test('every generated round reads back as what it shows', () {
@@ -41,33 +49,18 @@ void main() {
       }
     });
 
-    test('behind is smaller and overlapped; in front is bigger', () {
-      final geo = StageGeometry(const Size(360, 360));
-      final maker = RoundMaker(3);
-      for (var i = 0; i < 100; i++) {
-        final b = maker.make(Relation.behind);
-        final ar = geo.rectFor('ari', b.spots['ari']!);
-        final mr = geo.rectFor('maki', b.spots['maki']!);
-        expect(ar.height, lessThan(mr.height * 0.9));
-        expect(ar.overlaps(mr), isTrue);
-        // ...and still shows: not wholly hidden behind Maki-chan.
-        expect(mr.contains(ar.topLeft) && mr.contains(ar.topRight), isFalse);
-
-        final f = maker.make(Relation.front);
-        final af = geo.rectFor('ari', f.spots['ari']!);
-        final mf = geo.rectFor('maki', f.spots['maki']!);
-        expect(af.height, greaterThan(mf.height * 1.1));
-        expect(af.overlaps(mf), isTrue);
+    test('Maki-chan stays put between rounds when the layout allows', () {
+      final maker = RoundMaker(9);
+      var round = maker.make(Relation.near);
+      var stayed = 0;
+      for (var i = 0; i < 200; i++) {
+        final keep = round.spots[maki.id]!;
+        final target = maker.next(last: round.answer);
+        round = maker.make(target, stay: keep);
+        expect(round.answer, target);
+        if (round.spots[maki.id] == keep) stayed++;
       }
-    });
-
-    test('on top stays on the stage', () {
-      final geo = StageGeometry(const Size(360, 360));
-      final maker = RoundMaker(5);
-      for (var i = 0; i < 100; i++) {
-        final t = maker.make(Relation.onTop);
-        expect(geo.rectFor('ari', t.spots['ari']!).top, greaterThanOrEqualTo(0));
-      }
+      expect(stayed, greaterThan(120));
     });
   });
 
