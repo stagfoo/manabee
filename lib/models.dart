@@ -605,6 +605,7 @@ class Settings {
     this.listenRepeats = true,
     this.listenAdaptive = true,
     this.listenSentence = true,
+    this.onlineSearch = false,
   });
 
   /// Manga reads right to left; swiping to the next page goes the same way.
@@ -638,6 +639,11 @@ class Settings {
   bool listenAdaptive;
   bool listenSentence;
 
+  /// Searching by English meaning goes to jisho.org (the offline
+  /// dictionary has no English index). Off until switched on: the app is
+  /// offline unless you ask otherwise. Japanese lookups never need it.
+  bool onlineSearch;
+
   Map<String, dynamic> toJson() => {
     'rightToLeft': rightToLeft,
     'speechRate': speechRate,
@@ -652,6 +658,7 @@ class Settings {
     'listenRepeats': listenRepeats,
     'listenAdaptive': listenAdaptive,
     'listenSentence': listenSentence,
+    'onlineSearch': onlineSearch,
   };
 
   factory Settings.fromJson(Map<String, dynamic>? j) => Settings(
@@ -669,6 +676,7 @@ class Settings {
     listenRepeats: j?['listenRepeats'] as bool? ?? true,
     listenAdaptive: j?['listenAdaptive'] as bool? ?? true,
     listenSentence: j?['listenSentence'] as bool? ?? true,
+    onlineSearch: j?['onlineSearch'] as bool? ?? false,
   );
 }
 

@@ -168,18 +168,25 @@ class LocalDictionary implements Dictionary {
 }
 
 /// What the app uses: Japanese to the offline dictionary, English to
-/// jisho.org (the offline index has no English search).
+/// jisho.org (the offline index has no English search), and only while
+/// [online] says English search is switched on.
 class AppDictionary implements Dictionary {
-  AppDictionary({Jisho? jisho, Future<Dictionary> Function()? local})
-    : _jisho = jisho ?? Jisho(),
-      _local = local ?? LocalDictionary.open;
+  AppDictionary({
+    Jisho? jisho,
+    Future<Dictionary> Function()? local,
+    bool Function()? online,
+  }) : _jisho = jisho ?? Jisho(),
+       _local = local ?? LocalDictionary.open,
+       _online = online ?? (() => true);
 
   final Jisho _jisho;
   final Future<Dictionary> Function() _local;
+  final bool Function() _online;
 
   @override
   Future<List<Entry>> lookup(String query) async {
     if (!containsJapanese(query)) {
+      if (!_online()) throw LookupException(englishSearchOff);
       final found = await _jisho.lookup(query);
       try {
         return await bySpoken(found, await _local());
@@ -194,6 +201,11 @@ class AppDictionary implements Dictionary {
   Future<List<Entry>> jlptWords(String level) async =>
       (await _local()).jlptWords(level);
 }
+
+/// Shown when an English search is made with online search switched off.
+const englishSearchOff =
+    'English search is off: it asks jisho.org online. Turn on Search in '
+    'English online in Settings. Japanese works offline.';
 
 /// [results] — jisho.org's, for an English search — given their spoken
 /// rank from [local] and put most-said first. jisho orders by its own

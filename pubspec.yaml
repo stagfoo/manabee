@@ -55,6 +55,10 @@ dependencies:
   # Pronunciation, from the device's own Japanese voice.
   flutter_tts: ^4.2.5
 
+  # Settings' links (website, privacy policy, feedback, manifesto) open in
+  # the browser.
+  url_launcher: ^6.3.2
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
