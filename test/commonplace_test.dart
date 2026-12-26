@@ -61,11 +61,11 @@ void main() {
     // Words tab → the new-book tile.
     await tester.tap(find.byIcon(Icons.chat_bubble_outline_rounded).last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Commonplace book'));
+    await tester.tap(find.text('Word list'));
     await tester.pumpAndSettle();
     // Offered alongside the JLPT packs.
     expect(find.text('JLPT N5'), findsOneWidget);
-    await tester.tap(find.text('Empty commonplace book'));
+    await tester.tap(find.text('Empty word list'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Days of the week');
     await tester.tap(find.text('Create'));
@@ -73,7 +73,7 @@ void main() {
 
     // Straight into the book: search first, nothing in it yet.
     expect(find.text('Days of the week'), findsOneWidget);
-    expect(find.text('In this book'), findsOneWidget);
+    expect(find.text('In this list'), findsOneWidget);
     expect(find.textContaining('Empty so far'), findsOneWidget);
     expect(find.text('Bubbles'), findsNothing);
 

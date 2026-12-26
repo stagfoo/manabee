@@ -179,7 +179,7 @@ class _FocusScreenState extends State<FocusScreen> {
                     title: 'No words yet',
                     body:
                         'Save words while reading, or add them to a '
-                        'commonplace book.',
+                        'word list.',
                   )
                 : ListView.builder(
                     padding: const EdgeInsets.fromLTRB(8, 0, 8, 24),

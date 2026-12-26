@@ -683,7 +683,7 @@ Future<String?> pickBook(BuildContext context, {String? exclude}) async {
             ),
             ListTile(
               leading: const Icon(Icons.add_rounded, color: C.lime),
-              title: const Text('New commonplace book…'),
+              title: const Text('New word list…'),
               onTap: () => Navigator.pop(sheet, newBook),
             ),
             for (final m in books)
@@ -707,15 +707,13 @@ Future<String?> pickBook(BuildContext context, {String? exclude}) async {
   if (choice != newBook || !context.mounted) return choice;
   final title = await promptText(
     context,
-    title: 'New commonplace book',
+    title: 'New word list',
     hint: 'Days of the week, food, words from a song…',
     action: 'Create',
   );
   if (title == null || !context.mounted) return null;
   return lib
-      .addCommonplaceBook(
-        title.trim().isEmpty ? 'Commonplace book' : title.trim(),
-      )
+      .addCommonplaceBook(title.trim().isEmpty ? 'Word list' : title.trim())
       .id;
 }
 

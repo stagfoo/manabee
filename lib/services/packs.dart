@@ -1,9 +1,10 @@
-/// Immersion packs bundled with the app (tk-5c22). For now one: the example
-/// pack, real photos of Japanese out in the world (an exit sign, ticket
-/// machines, a food-ticket menu, a park's ticket window) with every sign
-/// already noted: the Japanese and what it means. It installs as an ordinary
-/// collection, so the reader, the dictionary and flash cards all work on it,
-/// offline.
+/// Immersion packs bundled with the app (tk-5c22). For now one, free: the
+/// body. Photos of old statues (the Great Buddha at Kamakura, a pair of temple
+/// gate guardians) and a shiatsu sign, with their parts already noted: the
+/// Japanese, its reading and what it means. Easy words on purpose; the
+/// practical ones (money, time, travel) are for paid packs. It installs as an
+/// ordinary collection, so the reader, the dictionary and flash cards all work
+/// on it, offline.
 ///
 /// A pack is a folder under assets/packs/: its photos and a pack.json with
 /// the title, the credits and each page's notes (regions normalised to the
@@ -29,10 +30,7 @@ class ImmersionPack {
   /// shelf can tell whether it's there without reading the file.
   final String id;
 
-  static const example = ImmersionPack(
-    'getting_around',
-    id: 'example-getting-around',
-  );
+  static const example = ImmersionPack('body', id: 'example-body');
 
   String get _base => 'assets/packs/$folder';
 

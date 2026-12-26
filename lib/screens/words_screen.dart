@@ -293,7 +293,7 @@ class _WordsScreenState extends State<WordsScreen> {
               context,
               added
                   ? 'Added ${e.word}.'
-                  : '${e.word} is already in this ${book ? 'book' : 'deck'}.',
+                  : '${e.word} is already in this ${book ? 'list' : 'deck'}.',
             );
           },
         ),
@@ -312,7 +312,7 @@ class _WordsScreenState extends State<WordsScreen> {
                 ...dictionary,
                 const SizedBox(height: 20),
                 Text(
-                  'In this book',
+                  'In this list',
                   style: T.headlineMd.copyWith(fontSize: 22),
                 ),
                 const SizedBox(height: 6),
@@ -453,7 +453,7 @@ class _BookMenu extends StatelessWidget {
             context,
             'Delete ${book.title}?',
             n == 0
-                ? 'The book is empty.'
+                ? 'The list is empty.'
                 : 'Its $n word${n == 1 ? '' : 's'} and their flash-card '
                       'progress are removed too.',
           );

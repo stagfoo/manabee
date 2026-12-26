@@ -1,0 +1,255 @@
+{
+ "$about": "Manabee's free example immersion pack (tk-5c22): the body. Photos from Wikimedia Commons, each released under CC0 1.0 by its photographer (licence checked on each file page, 26 Dec 2026); the statues are centuries old and in the public domain. Credited in the app anyway. Notes (regions normalised to the photo: the Japanese, then its reading and meaning) written for Manabee.",
+ "id": "example-body",
+ "title": "The body (free pack)",
+ "chapter": "Statues and a shop sign",
+ "credits": [
+  "Free pack photos, all CC0 1.0 (public domain) from Wikimedia Commons:",
+  "Great Buddha: “Kamakura Daibutsu - 01” by Quercus acuta (cropped)",
+  "Open-mouthed guardian: “Nio statue of Hinata Yakushi, Agyo” by Mzaki",
+  "Closed-mouthed guardian: “Nio statue of Hinata Yakushi, Ungyo” by Mzaki",
+  "Shiatsu sign: “Ramen restaurant and massage place in Sugamo” by Syced (cropped)"
+ ],
+ "pages": [
+  {
+   "file": "1-buddha.jpg",
+   "bubbles": [
+    {
+     "region": [
+      0.375,
+      0.075,
+      0.634,
+      0.169
+     ],
+     "source": "頭",
+     "translation": "あたま · head (his is covered in curls of hair)"
+    },
+    {
+     "region": [
+      0.446,
+      0.206,
+      0.589,
+      0.25
+     ],
+     "source": "目",
+     "translation": "め · eyes, half closed"
+    },
+    {
+     "region": [
+      0.379,
+      0.175,
+      0.432,
+      0.35
+     ],
+     "source": "耳",
+     "translation": "みみ · ear: long earlobes are a sign of the Buddha"
+    },
+    {
+     "region": [
+      0.196,
+      0.375,
+      0.357,
+      0.45
+     ],
+     "source": "肩",
+     "translation": "かた · shoulder"
+    },
+    {
+     "region": [
+      0.429,
+      0.45,
+      0.607,
+      0.575
+     ],
+     "source": "胸",
+     "translation": "むね · chest"
+    },
+    {
+     "region": [
+      0.393,
+      0.75,
+      0.607,
+      0.825
+     ],
+     "source": "手",
+     "translation": "て · hands, resting in his lap"
+    },
+    {
+     "region": [
+      0.071,
+      0.8,
+      0.25,
+      0.9
+     ],
+     "source": "膝",
+     "translation": "ひざ · knee"
+    }
+   ]
+  },
+  {
+   "file": "2-guardian-open.jpg",
+   "bubbles": [
+    {
+     "region": [
+      0.4,
+      0.21,
+      0.52,
+      0.27
+     ],
+     "source": "髪",
+     "translation": "かみ · hair, tied up on top"
+    },
+    {
+     "region": [
+      0.4,
+      0.315,
+      0.5,
+      0.355
+     ],
+     "source": "目",
+     "translation": "め · eyes, glaring"
+    },
+    {
+     "region": [
+      0.43,
+      0.37,
+      0.51,
+      0.41
+     ],
+     "source": "口",
+     "translation": "くち · mouth, open wide: this one says \"a\""
+    },
+    {
+     "region": [
+      0.67,
+      0.27,
+      0.76,
+      0.34
+     ],
+     "source": "拳",
+     "translation": "こぶし · fist"
+    },
+    {
+     "region": [
+      0.7,
+      0.36,
+      0.86,
+      0.48
+     ],
+     "source": "腕",
+     "translation": "うで · arm"
+    },
+    {
+     "region": [
+      0.4,
+      0.43,
+      0.6,
+      0.52
+     ],
+     "source": "胸",
+     "translation": "むね · chest (you can count the ribs)"
+    }
+   ]
+  },
+  {
+   "file": "3-guardian-closed.jpg",
+   "bubbles": [
+    {
+     "region": [
+      0.15,
+      0.33,
+      0.33,
+      0.4
+     ],
+     "source": "指",
+     "translation": "ゆび · fingers"
+    },
+    {
+     "region": [
+      0.24,
+      0.4,
+      0.36,
+      0.46
+     ],
+     "source": "手のひら",
+     "translation": "てのひら · palm of the hand"
+    },
+    {
+     "region": [
+      0.48,
+      0.325,
+      0.56,
+      0.37
+     ],
+     "source": "鼻",
+     "translation": "はな · nose"
+    },
+    {
+     "region": [
+      0.47,
+      0.375,
+      0.57,
+      0.405
+     ],
+     "source": "口",
+     "translation": "くち · mouth, shut tight: this one says \"un\""
+    },
+    {
+     "region": [
+      0.4,
+      0.56,
+      0.62,
+      0.68
+     ],
+     "source": "お腹",
+     "translation": "おなか · belly"
+    },
+    {
+     "region": [
+      0.7,
+      0.52,
+      0.8,
+      0.6
+     ],
+     "source": "肘",
+     "translation": "ひじ · elbow"
+    }
+   ]
+  },
+  {
+   "file": "4-shiatsu.jpg",
+   "bubbles": [
+    {
+     "region": [
+      0.244,
+      0.403,
+      0.59,
+      0.478
+     ],
+     "source": "指圧・マッサージ",
+     "translation": "しあつ・マッサージ · shiatsu and massage (指 finger + 圧 pressure), on the 2nd floor"
+    },
+    {
+     "region": [
+      0.359,
+      0.142,
+      0.545,
+      0.209
+     ],
+     "source": "治療院",
+     "translation": "ちりょういん · treatment clinic (治療 treatment + 院 institution)"
+    },
+    {
+     "region": [
+      0.231,
+      0.567,
+      0.288,
+      0.672
+     ],
+     "source": "治療院 和",
+     "translation": "ちりょういん カズ · the clinic is called Kazu"
+    }
+   ]
+  }
+ ]
+}
