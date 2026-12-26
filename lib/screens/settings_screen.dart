@@ -132,6 +132,11 @@ class SettingsScreen extends StatelessWidget {
                 'How these apps are made',
                 manifestoUrl,
               ),
+              _Link(
+                'More Stagfoo apps',
+                'Small, private apps from the same maker',
+                shelfUrl,
+              ),
             ],
           ),
           const SizedBox(height: 16),
@@ -177,6 +182,9 @@ const privacyUrl = 'https://stagfoo.com/manabee/privacy';
 const feedbackUrl = 'https://stagfoo.com/manabee/feedback';
 const manifestoUrl = 'https://stagfoo.com/manifesto/';
 
+/// The app shelf (tk-9ca9).
+const shelfUrl = 'https://stagfoo.com/apps/';
+
 /// A row that opens [url] in the browser, marked with the external-link
 /// icon so it's clear the app hands over to the web.
 class _Link extends StatelessWidget {
@@ -209,11 +217,13 @@ class _Card extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(
-      color: C.surface,
+  // A Material, not a coloured box, so a row's tap ripple shows on it.
+  Widget build(BuildContext context) => Material(
+    color: C.surface,
+    clipBehavior: Clip.antiAlias,
+    shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: C.border),
+      side: const BorderSide(color: C.border),
     ),
     child: Column(children: children),
   );
