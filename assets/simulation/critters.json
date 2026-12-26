@@ -1,5 +1,5 @@
 {
-  "$about": "Genes the Simulation tab's critters were rendered from (tool/render_sim_critters.mjs, stagfoo-design 4faf680).",
+  "$about": "Ari-kun and Maki-chan's genes: the critters their names give (stagfoo-design mascotGene, 4faf680), as no pin names them. Pin others by putting their genes here and re-running tool/build_sim_scene.mjs.",
   "ari": {
     "name": "Ari-kun",
     "gene": {

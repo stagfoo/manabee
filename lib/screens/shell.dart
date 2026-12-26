@@ -32,17 +32,20 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _tab = 0;
-  final _keys = List.generate(
-    tabs.length,
-    (_) => GlobalKey<NavigatorState>(),
-  );
-
+  // Tabs are built the first time they're opened, not all at launch: the
+  // Simulation tab starts a 3D scene, which shouldn't cost anything until
+  // it's wanted.
+  final _opened = <int>{0};
+  final _keys = List.generate(tabs.length, (_) => GlobalKey<NavigatorState>());
 
   void _select(int i) {
     if (i == _tab) {
       _keys[i].currentState?.popUntil((r) => r.isFirst);
     } else {
-      setState(() => _tab = i);
+      setState(() {
+        _tab = i;
+        _opened.add(i);
+      });
     }
   }
 
@@ -67,13 +70,20 @@ class _ShellState extends State<Shell> {
           index: _tab,
           children: [
             for (var i = 0; i < tabs.length; i++)
-              HeroControllerScope.none(
-                child: Navigator(
-                  key: _keys[i],
-                  onGenerateRoute: (_) =>
-                      MaterialPageRoute(builder: (_) => tabs[i].$1),
+              if (!_opened.contains(i))
+                const SizedBox.shrink()
+              else
+                // Hidden tabs keep their place but stop animating.
+                TickerMode(
+                  enabled: i == _tab,
+                  child: HeroControllerScope.none(
+                    child: Navigator(
+                      key: _keys[i],
+                      onGenerateRoute: (_) =>
+                          MaterialPageRoute(builder: (_) => tabs[i].$1),
+                    ),
+                  ),
                 ),
-              ),
           ],
         ),
         bottomNavigationBar: Dock(index: _tab, onSelect: _select),
@@ -87,7 +97,6 @@ class Dock extends StatelessWidget {
 
   final int index;
   final ValueChanged<int> onSelect;
-
 
   @override
   Widget build(BuildContext context) {

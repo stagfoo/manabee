@@ -66,7 +66,8 @@ const maki = Critter('maki', 'マキちゃん', 'まきちゃん', 'Maki-chan');
 // read as two things at once. Units are the stage's: a critter is about
 // 0.35 wide in x.
 const _overlapX = 0.36; // closer than this in x, one hides part of the other
-const _depthGap = 0.25; // this much further back (or forward) is behind (or in front)
+const _depthGap =
+    0.25; // this much further back (or forward) is behind (or in front)
 const _sideBySideZ = 0.12; // near means level with, not in front or behind
 const _nearMin = 0.42, _nearMax = 0.65; // apart, but close
 const _farMin = 1.1; // across the stage
@@ -115,7 +116,8 @@ class Round {
 
   /// The full sentence for an answer: アリくんはマキちゃんの後ろにいます。
   /// 遠く takes から (from), not の: マキちゃんから遠くにいます.
-  String sentence([Relation? r]) => sentenceFor(subject, reference, r ?? answer);
+  String sentence([Relation? r]) =>
+      sentenceFor(subject, reference, r ?? answer);
   String reading([Relation? r]) => readingFor(subject, reference, r ?? answer);
   String english([Relation? r]) => englishFor(subject, reference, r ?? answer);
 }
@@ -142,13 +144,23 @@ class RoundMaker {
 
   /// A round whose layout shows [target]. Layouts that come out ambiguous
   /// are placed again; the answer is read from the layout either way.
+  ///
+  /// [stay] keeps the reference where it already stands when that layout
+  /// can work, so between rounds it's Ari-kun who moves.
   Round make(
     Relation target, {
     Critter subject = ari,
     Critter reference = maki,
+    Spot? stay,
   }) {
-    for (var tries = 0; tries < 200; tries++) {
-      final (s, r) = _place(target);
+    for (var tries = 0; tries < 300; tries++) {
+      var (s, r) = _place(target);
+      if (stay != null && tries < 150) {
+        // the same layout, slid so the reference is where it was
+        final dx = stay.x - r.x, dz = stay.z - r.z;
+        s = Spot(s.x + dx, s.z + dz, s.y);
+        r = stay;
+      }
       if (!_onStage(s) || !_onStage(r)) continue;
       if (relationOf(s, r) != target) continue;
       final others = Relation.values.where((x) => x != target).toList()
@@ -174,8 +186,7 @@ class RoundMaker {
     return pool[_rng.nextInt(pool.length)];
   }
 
-  bool _onStage(Spot s) =>
-      s.x >= -0.95 && s.x <= 0.95 && s.z >= 0 && s.z <= 1;
+  bool _onStage(Spot s) => s.x >= -0.95 && s.x <= 0.95 && s.z >= 0 && s.z <= 1;
 
   (Spot, Spot) _place(Relation target) {
     switch (target) {
@@ -195,7 +206,10 @@ class RoundMaker {
         return (Spot(m.x, m.z, 1), m);
       case Relation.near:
         final m = Spot(_in(-0.3, 0.3), _in(0.2, 0.7));
-        return (Spot(m.x + _sign() * _in(0.46, 0.6), m.z + _in(-0.06, 0.06)), m);
+        return (
+          Spot(m.x + _sign() * _in(0.46, 0.6), m.z + _in(-0.06, 0.06)),
+          m,
+        );
       case Relation.far:
         // Opposite ends of the stage.
         final side = _sign();
