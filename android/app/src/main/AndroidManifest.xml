@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Dictionary lookups go to jisho.org. Flutter's template only grants
          INTERNET to debug and profile builds, so a release build would fail
          every lookup silently without this line. -->
@@ -11,6 +12,12 @@
     <!-- Photographing a book's pages to import it. Asked for the first time
          the page camera opens; photos stay on the phone. -->
     <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- The camera plugin (camerax) asks for shared storage to save videos
+         on Android 9 and older, and Android then implies READ as well. This
+         app only takes photos, into its own storage, so neither is used:
+         removed, so the app asks only for what it needs (tk-03b0). -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove"/>
     <application
         android:label="Manabee"
         android:name="${applicationName}"
