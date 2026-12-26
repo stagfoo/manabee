@@ -210,6 +210,30 @@ class MangaScreen extends StatelessWidget {
                 _read(context, m, i, page);
               },
             ),
+          // A bundled pack's photo credits (tk-5c22).
+          if (m.credits.isNotEmpty)
+            Padding(
+              key: const ValueKey('credits'),
+              padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Credits', style: T.headlineMd.copyWith(fontSize: 18)),
+                  const SizedBox(height: 6),
+                  for (final c in m.credits)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        c,
+                        style: T.bodyMd.copyWith(
+                          fontSize: 12,
+                          color: C.textDim,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
         ],
       ),
     );

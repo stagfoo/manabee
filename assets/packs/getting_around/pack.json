@@ -1,0 +1,235 @@
+{
+ "$about": "Manabee's example immersion pack (tk-5c22). Photos from Wikimedia Commons, each released under CC0 1.0 (public domain dedication) by its author, licence checked on the file page 26 Dec 2026. Credited in the app anyway. Notes (regions normalised to the photo, source Japanese, translation) written for Manabee.",
+ "id": "example-getting-around",
+ "title": "Getting around (example pack)",
+ "chapter": "Signs, tickets and a menu",
+ "credits": [
+  "Example pack photos, all CC0 1.0 (public domain) from Wikimedia Commons:",
+  "Exit sign: “Yunotsu Interchange 1” by Ebiebi2",
+  "Ticket machines: “Zeze station ticket machines 20171009” by Hahifuheho",
+  "Food-ticket machine: “Naha Okiei Street … order ticket machine buttons 01” by NORTLAUKAU 26088 JP (cropped)",
+  "Park tickets: “Ticket machine at Tokyo Port Wild Bird Park” by Syced"
+ ],
+ "pages": [
+  {
+   "file": "1-exit.jpg",
+   "bubbles": [
+    {
+     "region": [
+      0.27,
+      0.12,
+      0.44,
+      0.19
+     ],
+     "source": "温泉津",
+     "translation": "Yunotsu, a hot-spring town (温泉 hot spring + 津 harbour)"
+    },
+    {
+     "region": [
+      0.395,
+      0.24,
+      0.46,
+      0.285
+     ],
+     "source": "出口",
+     "translation": "Exit (出 out + 口 mouth)"
+    }
+   ]
+  },
+  {
+   "file": "2-tickets.jpg",
+   "bubbles": [
+    {
+     "region": [
+      0.095,
+      0.27,
+      0.135,
+      0.58
+     ],
+     "source": "自動きっぷうりば",
+     "translation": "Ticket machines (自動 automatic, きっぷ ticket, うりば place that sells)"
+    },
+    {
+     "region": [
+      0.29,
+      0.405,
+      0.4,
+      0.445
+     ],
+     "source": "みどりの券売機",
+     "translation": "The green ticket machine: reserved seats and passes (券売機 ticket machine)"
+    },
+    {
+     "region": [
+      0.48,
+      0.4,
+      0.62,
+      0.43
+     ],
+     "source": "JRきっぷ・回数券",
+     "translation": "JR tickets and ticket books (回数券 a set of prepaid rides)"
+    }
+   ]
+  },
+  {
+   "file": "3-menu.jpg",
+   "bubbles": [
+    {
+     "region": [
+      0.07,
+      0.03,
+      0.17,
+      0.07
+     ],
+     "source": "牛丼",
+     "translation": "Beef bowl (gyūdon), 490 yen"
+    },
+    {
+     "region": [
+      0.19,
+      0.03,
+      0.28,
+      0.07
+     ],
+     "source": "牛丼（大盛）",
+     "translation": "Beef bowl, big serving (大盛 a large helping)"
+    },
+    {
+     "region": [
+      0.07,
+      0.15,
+      0.17,
+      0.19
+     ],
+     "source": "チーズ牛丼",
+     "translation": "Cheese beef bowl"
+    },
+    {
+     "region": [
+      0.31,
+      0.15,
+      0.4,
+      0.19
+     ],
+     "source": "沖縄そば",
+     "translation": "Okinawa soba: thick wheat noodles in broth"
+    },
+    {
+     "region": [
+      0.53,
+      0.27,
+      0.62,
+      0.31
+     ],
+     "source": "カレーライス",
+     "translation": "Curry rice"
+    },
+    {
+     "region": [
+      0.42,
+      0.6,
+      0.51,
+      0.64
+     ],
+     "source": "みそ汁",
+     "translation": "Miso soup, 90 yen"
+    },
+    {
+     "region": [
+      0.31,
+      0.71,
+      0.4,
+      0.75
+     ],
+     "source": "生たまご",
+     "translation": "Raw egg, to stir into your bowl"
+    },
+    {
+     "region": [
+      0.1,
+      0.91,
+      0.18,
+      0.95
+     ],
+     "source": "大盛券",
+     "translation": "Big-serving ticket: buy it with your bowl"
+    }
+   ]
+  },
+  {
+   "file": "4-park.jpg",
+   "bubbles": [
+    {
+     "region": [
+      0.3,
+      0.405,
+      0.375,
+      0.44
+     ],
+     "source": "入園料",
+     "translation": "Admission fee"
+    },
+    {
+     "region": [
+      0.7,
+      0.25,
+      0.93,
+      0.3
+     ],
+     "source": "年間パスポート",
+     "translation": "Annual pass"
+    },
+    {
+     "region": [
+      0.715,
+      0.34,
+      0.82,
+      0.385
+     ],
+     "source": "受付窓口で",
+     "translation": "At the reception window"
+    },
+    {
+     "region": [
+      0.82,
+      0.31,
+      0.92,
+      0.37
+     ],
+     "source": "発売中",
+     "translation": "On sale now"
+    },
+    {
+     "region": [
+      0.71,
+      0.4,
+      0.92,
+      0.44
+     ],
+     "source": "一般　1,200円",
+     "translation": "General admission (high-school age and up): 1,200 yen"
+    },
+    {
+     "region": [
+      0.71,
+      0.47,
+      0.8,
+      0.51
+     ],
+     "source": "65歳以上",
+     "translation": "Aged 65 and over"
+    },
+    {
+     "region": [
+      0.67,
+      0.72,
+      0.88,
+      0.77
+     ],
+     "source": "チケット",
+     "translation": "Tickets (this way)"
+    }
+   ]
+  }
+ ]
+}

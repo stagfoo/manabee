@@ -246,6 +246,7 @@ class Manga {
     DateTime? added,
     this.lastOpened,
     this.commonplace = false,
+    this.credits = const [],
   }) : chapters = chapters ?? [],
        bubbles = bubbles ?? [],
        added = added ?? DateTime.now();
@@ -267,6 +268,10 @@ class Manga {
   /// the reading shelf, shown with the word decks.
   final bool commonplace;
 
+  /// Who made what's in it, shown on its page: a bundled immersion pack's
+  /// photo credits (tk-5c22). Empty for your own imports.
+  final List<String> credits;
+
   int get pageCount => chapters.fold(0, (n, c) => n + c.pages.length);
 
   String? get coverOrFirstPage =>
@@ -287,6 +292,7 @@ class Manga {
     'added': added.toIso8601String(),
     if (lastOpened != null) 'lastOpened': lastOpened!.toIso8601String(),
     if (commonplace) 'commonplace': true,
+    if (credits.isNotEmpty) 'credits': credits,
   };
 
   factory Manga.fromJson(Map<String, dynamic> j) => Manga(
@@ -306,6 +312,7 @@ class Manga {
     added: DateTime.tryParse(j['added'] as String? ?? ''),
     lastOpened: DateTime.tryParse(j['lastOpened'] as String? ?? ''),
     commonplace: j['commonplace'] as bool? ?? false,
+    credits: [for (final c in j['credits'] as List? ?? const []) c as String],
   );
 }
 

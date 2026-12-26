@@ -10,6 +10,7 @@ import '../widgets/common.dart';
 import 'study_screen.dart';
 import 'import_screen.dart';
 import 'manga_screen.dart';
+import '../services/packs.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -28,6 +29,23 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  bool _adding = false;
+
+  /// Adds the example immersion pack and opens it.
+  Future<void> _addExample() async {
+    if (_adding) return;
+    setState(() => _adding = true);
+    try {
+      final lib = AppScope.library(context);
+      final m = await ImmersionPack.example.install(lib);
+      if (!mounted) return;
+      await Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => MangaScreen(mangaId: m.id)));
+    } finally {
+      if (mounted) setState(() => _adding = false);
+    }
+  }
+
   void _openImport() =>
       Navigator.of(context)
           .push(MaterialPageRoute(builder: (_) => const ImportScreen()));
@@ -43,9 +61,26 @@ class _HomeScreenState extends State<HomeScreen> {
           emoji: '📚',
           title: 'Your shelf is empty',
           body:
-              'Import a manga — page images or a .cbz — then read it, '
-              'OCR the bubbles, and turn the words into flash cards.',
-          action: LimeButton(label: '+ import a manga', onPressed: _openImport),
+              'Start with the example pack: real signs, ticket machines and '
+              'a menu from Japan, every word already noted. Or bring your '
+              'own: photos or a .cbz, then read it, OCR the text, and turn '
+              'the words into flash cards.',
+          action: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              LimeButton(
+                key: const ValueKey('add-example-pack'),
+                label: 'Try the example pack',
+                onPressed: _adding ? null : _addExample,
+              ),
+              const SizedBox(height: 10),
+              GhostButton(
+                label: 'Import your own',
+                icon: Icons.add_rounded,
+                onPressed: _openImport,
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -130,6 +165,16 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 24),
             _LearningCard(manga: focused),
           ],
+          if (lib.mangaById(ImmersionPack.example.id) == null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              child: GhostButton(
+                key: const ValueKey('add-example-pack'),
+                label: 'Add the example pack: signs, tickets and a menu',
+                icon: Icons.signpost_outlined,
+                onPressed: _adding ? null : _addExample,
+              ),
+            ),
         ],
       ),
     );
