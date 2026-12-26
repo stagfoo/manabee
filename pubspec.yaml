@@ -59,10 +59,6 @@ dependencies:
   # the browser.
   url_launcher: ^6.3.2
 
-  # The Simulation tab's live 3D scene (tk-155c): a bundled three.js page,
-  # assets/simulation/scene.html, in a WebView. Nothing is loaded from the web.
-  webview_flutter: ^4.14.1
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -81,9 +77,8 @@ flutter:
     - assets/sentences/
     - assets/kanji/
     - assets/sounds/
-    # The Simulation tab: its 3D scene (tool/build_sim_scene.mjs), the
-    # critters' genes, and a loading animation.
-    - assets/simulation/
+    # The example immersion pack (tk-5c22): CC0 photos and their notes.
+    - assets/packs/getting_around/
 
   fonts:
     # Bundled rather than fetched with google_fonts: the reader works offline,

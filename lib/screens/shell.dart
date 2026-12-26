@@ -7,7 +7,6 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../simulation/simulation_tab.dart';
 import '../theme.dart';
 import 'collections_screen.dart';
 import 'home_screen.dart';
@@ -18,9 +17,6 @@ const tabs = <(Widget, IconData, String)>[
   (HomeScreen(), Icons.home_outlined, 'Library'),
   (CollectionsScreen(), Icons.chat_bubble_outline_rounded, 'Words'),
   (StudyScreen(), Icons.inventory_2_outlined, 'Study'),
-  // tk-6dc5: everything for it is in lib/simulation/. Removing this line
-  // takes the tab out.
-  (SimulationTab(), Icons.view_in_ar_outlined, 'Simulation'),
 ];
 
 class Shell extends StatefulWidget {
@@ -32,9 +28,8 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _tab = 0;
-  // Tabs are built the first time they're opened, not all at launch: the
-  // Simulation tab starts a 3D scene, which shouldn't cost anything until
-  // it's wanted.
+  // Tabs are built the first time they're opened, not all at launch, and
+  // stop animating while hidden.
   final _opened = <int>{0};
   final _keys = List.generate(tabs.length, (_) => GlobalKey<NavigatorState>());
 

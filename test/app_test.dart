@@ -37,7 +37,9 @@ void main() {
   testWidgets('empty library offers an import', (tester) async {
     await pump(tester);
     expect(find.text('Your shelf is empty'), findsOneWidget);
-    expect(find.text('+ import a manga'), findsOneWidget);
+    expect(find.text('Import your own'), findsOneWidget);
+    // and the example immersion pack (tk-5c22)
+    expect(find.byKey(const ValueKey('add-example-pack')), findsOneWidget);
   });
 
   testWidgets('dock switches tabs', (tester) async {
