@@ -1,0 +1,206 @@
+<!doctype html>
+<!--
+  Manabee's launch page, stagfoo.com/manabee. A copy of the Stagfoo launch page template
+  (stagfoo-design web/launch.html, by way of mp3sorter's copy). Keep the structure and class names:
+  the Play listing builder (/design/play) reads them. Served from this folder (docs/site/) by the
+  stagfoo-shop subsites build.
+  Screenshots: none yet. Real ones belong in a .shots section once they're on main (tk-03b0).
+--><html lang="en" data-mood="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manabee: learn Japanese from real Japanese</title>
+<meta name="description" content="Manabee reads the Japanese you photograph or import, on your phone. Tap a word for its reading and meaning, then learn it with flash cards and games. Offline dictionary, no account, no ads.">
+<meta property="og:title" content="Manabee: learn Japanese from real Japanese">
+<meta property="og:description" content="Photograph real Japanese, tap the words, and learn them with flash cards and games. Offline, no account, no ads.">
+<link rel="canonical" href="https://stagfoo.com/manabee">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&family=Space+Mono:wght@400;700&display=swap">
+<!-- stagfoo.css and critter/ vendored from stagfoo-design 4faf680 -->
+<link rel="stylesheet" href="stagfoo.css">
+<style>
+  /* Layout only: colours, type and surfaces come from stagfoo.css and the page's mood. */
+  * { box-sizing: border-box; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--sf-accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 56px 0; }
+  [data-mood="soft"] h1, [data-mood="soft"] h2 { font-family: "Lora", Georgia, serif; }
+
+  /* 1 header: the app's icon and name, and Contact */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--sf-ink); text-decoration: none; font: 800 22px/1 var(--sf-font-display); }
+  .brand img { width: 40px; height: 40px; border-radius: 12px; }
+
+  /* 2 hero: eyebrow, headline, lede, chips, the Play link; the critter and a phone screenshot */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding-top: 24px; }
+  .hero h1 { font: 800 clamp(38px, 6vw, 60px)/1.05 var(--sf-font-display); letter-spacing: -0.02em; margin: 12px 0 16px; }
+  .hero h1 em { font-style: normal; color: var(--sf-accent); }
+  .lede { font-size: 19px; color: var(--sf-ink-soft); max-width: 30em; margin: 0 0 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+  .chip { font: 700 12px/1 var(--sf-font-mono); letter-spacing: .06em; text-transform: uppercase;
+          padding: 9px 14px; border-radius: var(--sf-radius-pill); border: 1.5px solid var(--sf-line); background: var(--sf-surface); }
+  .chip b { color: var(--sf-accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .note { margin-top: 14px; font-size: 14px; color: var(--sf-ink-soft); }
+  .stage { position: relative; aspect-ratio: 1; }
+  .stage .art { position: absolute; inset: 0 12% 8% 0; border-radius: 32px; overflow: hidden; display: grid; place-items: center start;
+                padding-left: 8%; border: 2px solid var(--sf-rim); box-shadow: 0 20px 60px var(--sf-shadow);
+                background: radial-gradient(120% 90% at 30% 85%, color-mix(in srgb, var(--sf-accent) 16%, transparent), transparent 60%), var(--sf-surface); }
+  .phone { position: absolute; right: 0; bottom: 0; width: 34%; border-radius: 28px; padding: 6px;
+           background: #000; border: 2px solid #2E2E42; box-shadow: 0 24px 60px rgba(0,0,0,.6), 0 0 40px var(--sf-glow); }
+  .phone img { border-radius: 22px; aspect-ratio: 9 / 19.5; object-fit: cover; width: 100%; background: var(--sf-surface); }
+
+  .eyebrow { font: 700 12px/1.35 var(--sf-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--sf-ink-soft); }
+  h2 { font: 800 clamp(28px, 4vw, 40px)/1.15 var(--sf-font-display); letter-spacing: -0.02em; margin: 8px 0 28px; }
+
+  /* 3 how it works: three numbered steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+  .step { padding: 24px; }
+  .step::before { counter-increment: step; content: "0" counter(step); display: block; margin-bottom: 14px;
+                  font: 700 13px/1 var(--sf-font-mono); color: var(--sf-ink); border: 1.5px solid var(--sf-line);
+                  width: max-content; padding: 6px 10px; border-radius: var(--sf-radius-pill); }
+  .step h3, .feature h3 { font: 700 20px/1.3 var(--sf-font-display); margin: 0 0 6px; }
+  .step p, .feature p { margin: 0; color: var(--sf-ink-soft); }
+
+  /* 4 features: six cards, each with a neon dot icon */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature { padding: 22px; }
+  .feature .dot { width: 36px; height: 36px; border-radius: 12px; margin-bottom: 14px; display: grid; place-items: center;
+                  background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); }
+  .feature svg { width: 20px; height: 20px; }
+
+  /* 5 screenshots (none yet: see the note in the page): a row of phone screens that scrolls sideways on small screens (no h2: it isn't a copy section) */
+  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .shots figure { margin: 0; flex: 0 0 min(220px, 60vw); scroll-snap-align: start; }
+  .shots img { border-radius: 22px; border: 2px solid var(--sf-rim); aspect-ratio: 9 / 19.5; object-fit: cover; width: 100%; background: var(--sf-surface); }
+  .shots figcaption { margin-top: 8px; font-size: 14px; color: var(--sf-ink-soft); }
+
+  /* 6 private by design: the critter at rest, the promise in three lines, the privacy policy */
+  .private { display: grid; grid-template-columns: 1fr 1.1fr; overflow: hidden; padding: 0; }
+  .private .pic { min-height: 340px; display: grid; place-items: end center; padding-bottom: 8%;
+                  background: radial-gradient(90% 70% at 50% 90%, color-mix(in srgb, var(--sf-accent) 14%, transparent), transparent 70%), var(--sf-surface); }
+  .private .copy { padding: 40px; align-self: center; }
+  .private h2 { margin-bottom: 14px; }
+  .private ul { margin: 0 0 18px; padding-left: 20px; color: var(--sf-ink-soft); }
+  .private li { margin: 6px 0; }
+
+  /* 7 footer: "<App>, by Stagfoo.", Privacy and Contact. The build adds "More from Stagfoo" above it. */
+  footer { padding: 40px 0 56px; color: var(--sf-ink-soft); font-size: 14px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
+  footer nav { display: flex; gap: 20px; }
+
+  @media (max-width: 820px) {
+    .hero, .private { grid-template-columns: 1fr; }
+    .steps, .features { grid-template-columns: 1fr; }
+    .stage { max-width: 460px; width: 100%; margin: 8px auto 0; }
+    .private .pic { min-height: 260px; }
+    .private .copy { padding: 28px 22px; }
+    section { padding: 40px 0; }
+  }
+  @media (min-width: 821px) and (max-width: 1000px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body class="sf-page">
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.png" alt="">Manabee</a>
+    <a class="sf-pill" href="feedback">Contact</a>
+  </header>
+
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <span class="eyebrow">A Japanese reading app for Android</span>
+      <h1 id="title">Learn Japanese from <em>real Japanese.</em></h1>
+      <p class="lede">Point your phone at a page, a sign or a label. Manabee reads the Japanese on the phone itself, you tap any word for its reading and meaning, and the words you keep become flash cards and games.</p>
+      <ul class="chips" aria-label="Highlights">
+        <li class="chip"><b>●</b> Offline dictionary</li>
+        <li class="chip"><b>●</b> No account</li>
+        <li class="chip"><b>●</b> No ads</li>
+        <li class="chip"><b>●</b> Nothing uploaded</li>
+      </ul>
+      <div class="actions"><a class="sf-pill sf-pill--accent" href="https://github.com/stagfoo/manabee/releases/latest">Get the APK</a></div>
+      <p class="note">Not on Google Play yet. Free. Android 7 and later. The APK on GitHub updates through <a href="https://obtainium.imranr.dev/">Obtainium</a>.</p>
+    </div>
+    <div class="stage">
+      <div class="art">
+        <sf-critter3d name="manabee" size="230" mood="happy"></sf-critter3d>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <span class="eyebrow">How it works</span>
+    <h2 id="how">From a photo to a word you know</h2>
+    <div class="steps">
+      <div class="sf-card step"><h3>Bring in some Japanese</h3><p>Photograph pages one after another without leaving the camera, or import images and .cbz files you already have.</p></div>
+      <div class="sf-card step"><h3>Tap what you can't read</h3><p>Box a line of text and it's read on the device. Tap a word for its reading, meaning and how often people say it, even when it's conjugated.</p></div>
+      <div class="sf-card step"><h3>Keep it</h3><p>Save the word with the sentence it came from. It joins your flash cards, Listen playlists and games.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="features">
+    <span class="eyebrow">What's inside</span>
+    <h2 id="features">Reading first, then practice.</h2>
+    <div class="features">
+      <div class="sf-card feature" style="--c: var(--sf-lime)">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+        <h3>Reads on the phone</h3><p>Text recognition runs on the device with a Japanese model. Your photos never leave it.</p>
+      </div>
+      <div class="sf-card feature" style="--c: var(--sf-yellow)">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></div>
+        <h3>A dictionary built in</h3><p>JMdict with JLPT levels, offline. Searching by English meaning can ask jisho.org, if you switch that on.</p>
+      </div>
+      <div class="sf-card feature" style="--c: var(--sf-cyan)">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M7 19h12a2 2 0 0 0 2-2V9"/></svg></div>
+        <h3>Flash cards that pace you</h3><p>Spaced repetition with a daily cap, a Focus set of twenty at a time, and JLPT packs from N5 to N1.</p>
+      </div>
+      <div class="sf-card feature" style="--c: var(--sf-pink)">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2l2-5 4 10 3-7 2 2h5"/></svg></div>
+        <h3>Listen and shadow</h3><p>Hands-free playlists of your words, and native sentences to say along with, played back against the voice.</p>
+      </div>
+      <div class="sf-card feature" style="--c: var(--sf-purple)">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v6a6 6 0 0 1-12 0z"/><path d="M9 20h6M12 16v4"/></svg></div>
+        <h3>Games from your words</h3><p>Matching, quizzes, conjugation drills, Kanji Chain and mock tests, all built from what you've saved.</p>
+      </div>
+      <div class="sf-card feature" style="--c: var(--sf-green)">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>Coming: immersion packs</h3><p>Packs of everyday Japanese, from station boards to konbini labels and menus, translated by people and read offline. Not in the app yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="private">
+    <div class="sf-glass private">
+      <div class="pic"><sf-critter3d name="manabee" size="190" mood="idle"></sf-critter3d></div>
+      <div class="copy">
+        <span class="eyebrow">Private by design</span>
+        <h2 id="private">What you read stays on your phone.</h2>
+        <ul>
+          <li>No ads, no account, no analytics. Photos, words and recordings are never uploaded.</li>
+          <li>English search on jisho.org is off until you switch it on, and sends only what you type.</li>
+          <li>Everything else, from reading to flash cards to games, works offline.</li>
+        </ul>
+        <a href="privacy">Read the privacy policy</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Manabee, by Stagfoo.</span>
+    <nav>
+      <a href="privacy">Privacy</a>
+      <a href="feedback">Feedback</a>
+      <a href="https://stagfoo.com/manifesto/">Manifesto</a>
+      <a href="https://github.com/stagfoo/manabee">Source</a>
+    </nav>
+  </footer>
+</div>
+<script type="module">
+  // Manabee's critter, live in 3D: its pinned mascot (seed 207415) from stagfoo-design.
+  import "./critter/critter3d.js";
+</script>
+</body>
+</html>
