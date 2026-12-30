@@ -79,6 +79,8 @@ flutter:
     - assets/sounds/
     # The free immersion pack (tk-5c22): CC0 photos and their notes.
     - assets/packs/body/
+    # The header's mascot (tk-c848).
+    - assets/critter/
 
   fonts:
     # Bundled rather than fetched with google_fonts: the reader works offline,

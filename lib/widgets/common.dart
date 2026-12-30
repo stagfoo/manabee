@@ -116,7 +116,13 @@ class ManabeeHeader extends StatelessWidget {
             )
           else
             const SizedBox(width: 8),
-          const Text('🐝', style: TextStyle(fontSize: 26)),
+          // The pinned 3D critter, cut from the launcher icon's render
+          // (stagfoo-design tool/shelf-icons.mjs, BG=none).
+          Image.asset(
+            'assets/critter/header.png',
+            height: 36,
+            excludeFromSemantics: true,
+          ),
           const SizedBox(width: 8),
           Text('manabee', style: T.headlineMd.copyWith(fontSize: 22)),
           const Spacer(),
