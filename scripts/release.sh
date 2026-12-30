@@ -24,7 +24,7 @@ fi' EXIT
 
 cd "$(dirname "$0")/.."
 
-app_name=$(basename "$(pwd)")
+app_name=manabee
 
 current=$(grep '^version:' pubspec.yaml | head -1 | awk '{print $2}')
 current_version=${current%%+*}
