@@ -29,6 +29,7 @@ import csv
 import io
 import json
 import os
+import re
 import sqlite3
 import sys
 import urllib.request
@@ -78,8 +79,97 @@ def load_jmdict():
 
 
 def load_jlpt():
-    """(expression, reading) → easiest level, as 'N5'..'N1'. The lists are a
-    community reconstruction — the JLPT has published none since 2010."""
+    """(level, spellings, readings, meaning) for every listed word. The lists
+    are a community reconstruction — the JLPT has published none since 2010."""
+    def split(text):
+        for mark in "～〜~":
+            text = text.replace(mark, "")
+        parts = re.split(r"[;；、,/・]", re.sub(r"[（(].*?[)）]", "", text))
+        return [p.strip() for p in parts if p.strip()]
+
+    rows = []
+    for level in (5, 4, 3, 2, 1):  # easiest first, so easier levels win
+        data = fetch(VOCAB_URL.format(level=level), f"vocab-n{level}.csv").decode()
+        for r in csv.DictReader(io.StringIO(data)):
+            spellings = split(r["expression"])
+            if spellings:
+                rows.append((f"N{level}", spellings,
+                             split(r["reading"]), r["meaning"]))
+    return rows
+
+
+def _words(text):
+    """The telling words of a meaning, for comparing two of them."""
+    small = {"to", "a", "an", "the", "of", "be", "in", "on", "at", "for", "or",
+             "and", "etc", "e", "g", "i", "esp", "one", "s", "something",
+             "someone", "with", "by", "as", "from", "up", "out", "it", "is"}
+    found = re.findall(r"[a-z]+", text.lower())
+    return {w for w in found if w not in small} or set(found)
+
+
+def assign_levels(words, rows):
+    """Entry id → (level, spelling, reading): one entry for each listed word.
+
+    A spelling or a reading is shared by many entries — ペン is a pen and the
+    P.E.N. club, かばん a bag and "going off duty" — and the list means one of
+    them. Its English says which; then the commoner entry, then the one whose
+    main form it is."""
+    by_form = {}
+    for w in words:
+        for k in dict.fromkeys(k["text"] for k in w["kanji"] + w["kana"]):
+            by_form.setdefault(k, []).append(w)
+
+    def score(w, spelling, reading, meaning):
+        kanji = [k["text"] for k in w["kanji"]]
+        kana = [k["text"] for k in w["kana"]]
+        common = any(k.get("common") and k["text"] in (spelling, reading)
+                     for k in w["kanji"] + w["kana"])
+        uk = not kanji or any("uk" in s.get("misc", []) for s in w["sense"])
+        # How much of the meaning it shares, its first senses counting more.
+        # Part by part, the first counting most: コート is "coat, tennis court".
+        parts = [_words(p) for p in re.split(r"[,;]", meaning) if p.strip()]
+        alike = 0
+        for n, s in enumerate(w["sense"]):
+            for m, g in enumerate(s["gloss"]):
+                got = _words(g["text"])
+                for at, wanted in enumerate(parts):
+                    both = len(wanted & got)
+                    if both:
+                        close = 2 * both / (len(wanted) + len(got))
+                        alike = max(alike, close / (1 + 0.15 * n + 0.05 * m
+                                                    + 0.15 * at))
+        pos = w["sense"][0]["partOfSpeech"] if w["sense"] else []
+        affix = any(p in ("suf", "pref", "ctr") for p in pos)
+        main = spelling == (kanji or kana)[0] or (uk and spelling in kana)
+        return (alike + (0.5 if common else 0) + (0.2 if main else 0)
+                + (0.1 if kana[0] == reading else 0) - (0.3 if affix else 0))
+
+    levels = {}
+    for level, spellings, readings, meaning in rows:
+        # 運転 is listed as うんてんする; the entry is the noun.
+        if not any(x in by_form for x in readings or spellings):
+            readings = [x.removesuffix("する") for x in readings]
+            spellings = [x.removesuffix("する") for x in spellings]
+        best = None
+        for spelling in spellings:
+            for w in by_form.get(spelling, []):
+                kana = [k["text"] for k in w["kana"]]
+                reading = next((r for r in readings or spellings if r in kana),
+                               None)
+                if reading is None:
+                    continue
+                found = (score(w, spelling, reading, meaning), -int(w["id"]))
+                if best is None or found > best[0]:
+                    best = (found, w["id"], spelling, reading)
+        if best is not None:
+            levels.setdefault(best[1], (level, best[2], best[3]))
+    return levels
+
+
+def levels_by_form():
+    """(expression, reading) → easiest level, as 'N5'..'N1', for every entry
+    written that way. Only for ordering search results, which were tuned with
+    it; what level a word *is* comes from assign_levels."""
     levels = {}
     for level in (1, 2, 3, 4, 5):  # harder first, so easier levels win
         data = fetch(VOCAB_URL.format(level=level), f"vocab-n{level}.csv").decode()
@@ -96,7 +186,8 @@ def load_jlpt():
 def main():
     log("loading sources")
     jm, tag = load_jmdict()
-    jlpt = load_jlpt()
+    levels = assign_levels(jm["words"], load_jlpt())
+    by_form = levels_by_form()
     log(f"  jmdict {tag}: {len(jm['words'])} entries")
 
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -158,9 +249,9 @@ def main():
             kana = [k["text"] for k in w["kana"]]
             common = any(k.get("common") for k in w["kanji"] + w["kana"])
             uk = not kanji or any("uk" in s.get("misc", []) for s in w["sense"])
-            levels = [jlpt.get((e, r)) for e in kanji + kana for r in kana]
-            levels.append(jlpt.get(((kanji or kana)[0], "")))
-            easiest = max((int(l[1]) for l in levels if l), default=0)
+            near = [by_form.get((e, r)) for e in kanji + kana for r in kana]
+            near.append(by_form.get(((kanji or kana)[0], "")))
+            easiest = max((int(l[1]) for l in near if l), default=0)
             # A suffix, prefix or counter (人 as じん, "-person") loses a tie
             # to the word itself (人, ひと).
             first_pos = w["sense"][0]["partOfSpeech"] if w["sense"] else []
@@ -192,24 +283,6 @@ def main():
     used_pos = set()
     entries = forms = with_level = 0
     for w in jm["words"]:
-            kanji = [k["text"] for k in w["kanji"]]
-            kana = [k["text"] for k in w["kana"]]
-            common = any(k.get("common") for k in w["kanji"] + w["kana"])
-            uk = not kanji or any("uk" in s.get("misc", []) for s in w["sense"])
-            levels = [jlpt.get((e, r)) for e in kanji + kana for r in kana]
-            # N5 the easiest, so the likeliest of several readings.
-            easiest = max((int(l[1]) for l in levels if l), default=0)
-            keys = [(k, r) for k in kanji for r in kana]
-            keys += [(r, r) for r in kana]
-            for key in keys:
-                # A kana count: the word usually written in kana first.
-                kana_key = key[0] == key[1]
-                prio = (0 if (uk or not kana_key) else 1,
-                        0 if common else 1, -easiest)
-                if key in spoken and (key not in owner or prio < owner[key][0]):
-                    owner[key] = (prio, w["id"])
-
-    for w in jm["words"]:
         kanji = [k["text"] for k in w["kanji"]]
         kana = [k["text"] for k in w["kana"]]
         common = any(k.get("common") for k in w["kanji"] + w["kana"])
@@ -224,15 +297,7 @@ def main():
         if not senses:
             continue
 
-        # Spelling and reading together, any form; spelling alone only for
-        # the entry's main form — 荒ぶ lists 遊ぶ as a rare spelling, and
-        # matching on that alone made it N5.
-        level = None
-        for e in kanji + kana:
-            for r in kana:
-                level = level or jlpt.get((e, r))
-        main = kanji[0] if kanji else kana[0]
-        level = level or jlpt.get((main, ""))
+        level, listed, listed_reading = levels.get(w["id"], (None, None, None))
         with_level += level is not None
 
         data = {"k": kanji, "r": kana, "s": senses}
@@ -245,6 +310,8 @@ def main():
             data["u"] = 1
         if level:
             data["j"] = level
+            # How the list writes it, which is how a pack shows it.
+            data["l"] = [listed, listed_reading]
         # Its spoken rank, 1 the most said.
         if w["id"] in spoken:
             data["f"] = spoken[w["id"]]
@@ -254,13 +321,16 @@ def main():
                    (eid, json.dumps(data, ensure_ascii=False, separators=(",", ":"))))
         entries += 1
 
+        main_form = (kanji or kana)[0]
+        listed_form = (main_form, "") in by_form or any(
+            (e, r) in by_form for e in kanji + kana for r in kana)
         # Rank: by how often it's said, when that's known — what a reader
         # most likely meant when one spelling has several entries — and
         # after those, common words, then JLPT words, then the rest.
         if "f" in data:
             rank = data["f"]
         else:
-            rank = 1_000_000 + (0 if common else 200_000) + (0 if level else 100_000)
+            rank = 1_000_000 + (0 if common else 200_000) + (0 if listed_form else 100_000)
         # A kana spelling of a word normally written in kanji ranks behind
         # words actually written that way: は is the particle before it is
         # 羽 (a feather, read は), に before 荷. Words usually written in
@@ -289,6 +359,7 @@ def main():
     # The app re-copies the database when this changes, so the spoken
     # frequency it was built with is part of it.
     version = f"{tag}-spoken{len(spoken)}b" if spoken else f"{tag}"
+    version += "-jlpt2"  # one entry per listed word (tk-03b0)
     for k, v in {
         "jmdict": tag,
         "entries": str(entries),

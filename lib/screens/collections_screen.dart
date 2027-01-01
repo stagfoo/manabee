@@ -59,11 +59,11 @@ class CollectionsScreen extends StatelessWidget {
   }
 
   static const _levels = [
-    ('N5', 'The basics — about 900 words'),
-    ('N4', 'About 800 words'),
-    ('N3', 'About 2,400 words'),
-    ('N2', 'About 1,800 words'),
-    ('N1', 'About 2,800 words'),
+    ('N5', 'The basics — about 700 words'),
+    ('N4', 'About 650 words'),
+    ('N3', 'About 2,100 words'),
+    ('N2', 'About 1,700 words'),
+    ('N1', 'About 2,700 words'),
   ];
 
   Future<void> _pack(BuildContext context, String level) async {
@@ -75,15 +75,18 @@ class CollectionsScreen extends StatelessWidget {
       toast(context, 'No $level words found in the dictionary.');
       return;
     }
-    final before = lib.wordsFor('jlpt-$level').length;
+    final before = {for (final w in lib.wordsFor('jlpt-$level')) w.id};
     final book = lib.addJlptPack(level, entries);
-    final added = lib.wordsFor(book.id).length - before;
-    toast(
-      context,
-      added == 0
-          ? 'JLPT $level is already complete.'
-          : 'Added $added $level words. Pick some for focus to study them.',
-    );
+    final after = {for (final w in lib.wordsFor(book.id)) w.id};
+    final added = after.difference(before).length;
+    final gone = before.difference(after).length;
+    toast(context, switch ((added, gone)) {
+      (0, 0) => 'JLPT $level is already complete.',
+      (_, 0) => 'Added $added $level words. Pick some for focus to study them.',
+      _ =>
+        'JLPT $level corrected: $added words added, $gone wrong or repeated '
+            'ones removed.',
+    });
     Navigator.of(context)
         .push(MaterialPageRoute(builder: (_) => WordsScreen(mangaId: book.id)));
   }

@@ -156,11 +156,17 @@ class LocalDictionary implements Dictionary {
       final data = r['data']! as String;
       final j = jsonDecode(data) as Map<String, dynamic>;
       if (j['j'] != level) continue;
-      final kanji = j['k'] as List;
-      final kana = j['r'] as List;
-      // Shown the way it's usually written: 食べる, but ここ not 此処.
-      final shown = kanji.isEmpty || j['u'] == 1 ? kana.first : kanji.first;
-      final e = entryFromRow(data, shown as String, _pos);
+      // Shown the way the JLPT list writes it: 父 as ちち, かばん in kana.
+      final [listed as String, reading as String] = j['l'] as List;
+      final found = entryFromRow(data, listed, _pos);
+      final e = Entry(
+        word: listed,
+        reading: reading,
+        senses: found.senses,
+        common: found.common,
+        jlpt: found.jlpt,
+        spoken: found.spoken,
+      );
       (e.common ? common : rest).add(e);
     }
     return [...common, ...rest];
