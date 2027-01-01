@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../theme.dart';
+import '../widgets/critter.dart';
 
 class PageCameraScreen extends StatefulWidget {
   const PageCameraScreen({super.key});
@@ -181,7 +182,7 @@ class _PageCameraScreenState extends State<PageCameraScreen>
                           ),
                         )
                       : camera == null || !camera.value.isInitialized
-                      ? const CircularProgressIndicator()
+                      ? const CritterLoading(label: 'Starting the camera…')
                       : Stack(
                           alignment: Alignment.center,
                           children: [

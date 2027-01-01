@@ -14,6 +14,7 @@ import '../services/speech.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/confetti.dart';
+import '../widgets/critter.dart';
 import 'study_screen.dart';
 
 class MatchScreen extends StatefulWidget {
@@ -135,7 +136,6 @@ class _MatchScreenState extends State<MatchScreen> {
             if (_game.tiles.length < 4)
               const Expanded(
                 child: EmptyState(
-                  emoji: '🤔',
                   title: 'Not enough words',
                   body: 'Save a few more words with different meanings.',
                 ),
@@ -145,7 +145,7 @@ class _MatchScreenState extends State<MatchScreen> {
                 child: Stack(
                   children: [
                     EmptyState(
-                      emoji: _game.mistakes == 0 ? '🏆' : '🎉',
+                      critter: CritterState.happy,
                       title: 'Cleared in ${secs}s',
                       body: _game.mistakes == 0
                           ? 'Not a single miss.'

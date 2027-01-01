@@ -17,6 +17,7 @@ import '../models.dart';
 import '../services/importer.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/critter.dart';
 import 'page_camera_screen.dart';
 
 class ImportScreen extends StatefulWidget {
@@ -414,7 +415,7 @@ class _ImportScreenState extends State<ImportScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const CircularProgressIndicator(),
+                      const Critter(CritterState.loading),
                       const SizedBox(height: 16),
                       Text(_status ?? '', style: T.bodyMd),
                     ],

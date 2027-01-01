@@ -66,15 +66,12 @@ class DiaryScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           if (entries.isEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 24),
-              child: Text(
-                'Write a few lines in Japanese — what you did today. Check '
-                'it for typos and mixed styles, and tap any word to look '
-                'it up.',
-                textAlign: TextAlign.center,
-                style: T.bodyMd.copyWith(color: C.textDim),
-              ),
+            const EmptyState(
+              title: 'No entries yet',
+              body:
+                  'Write a few lines in Japanese — what you did today. Check '
+                  'it for typos and mixed styles, and tap any word to look '
+                  'it up.',
             ),
           for (final e in entries)
             Card(
@@ -599,11 +596,9 @@ class _DiaryEntryScreenState extends State<DiaryEntryScreen> {
   Widget _checked() {
     final text = _text.text;
     if (text.trim().isEmpty) {
-      return Center(
-        child: Text(
-          'Nothing written yet.',
-          style: T.bodyMd.copyWith(color: C.textDim),
-        ),
+      return const EmptyState(
+        title: 'Nothing written yet',
+        body: 'Write a line or two, then check it here.',
       );
     }
     return ListView(

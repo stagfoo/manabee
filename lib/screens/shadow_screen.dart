@@ -17,6 +17,7 @@ import '../services/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/confetti.dart';
+import '../widgets/critter.dart';
 import '../widgets/srs_widgets.dart';
 
 /// What gets shadowed for [w]: the word, read in kana so the voice can't
@@ -279,7 +280,6 @@ class _ShadowScreenState extends State<ShadowScreen> {
     final next = _session.nextLearningDue;
     if (next != null) {
       return DoneMessage(
-        icon: Icons.hourglass_top_rounded,
         title: 'Learning cards coming up',
         body:
             'The next is due in ${formatInterval(next.difference(DateTime.now()))}. '
@@ -287,7 +287,7 @@ class _ShadowScreenState extends State<ShadowScreen> {
       );
     }
     final message = DoneMessage(
-      icon: Icons.check_circle_outline_rounded,
+      critter: _answered > 0 ? CritterState.happy : CritterState.empty,
       title: _answered > 0 ? '$_answered spoken' : 'Nothing to shadow now',
       body: lib.wordsFor(widget.mangaId).isEmpty
           ? 'Save some words first.'

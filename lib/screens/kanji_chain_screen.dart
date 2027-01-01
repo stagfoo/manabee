@@ -18,6 +18,7 @@ import '../core/slingshot.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/confetti.dart';
+import '../widgets/critter.dart';
 
 /// The combinations, loaded once (assets/kanji/combos.json, built by
 /// tool/build_kanji_combos.py from KanjiVG and KANJIDIC).
@@ -176,7 +177,7 @@ class _KanjiChainScreenState extends State<KanjiChainScreen>
         ],
       ),
       body: g == null
-          ? const Center(child: CircularProgressIndicator())
+          ? const CritterLoading()
           : LayoutBuilder(
               builder: (context, box) {
                 _size = Size(box.maxWidth, box.maxHeight);

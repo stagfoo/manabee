@@ -21,6 +21,7 @@ import '../services/sentence_bank.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/confetti.dart';
+import '../widgets/critter.dart';
 import 'kanji_chain_screen.dart' show loadComboBook;
 
 /// Builds a test at [level] from the bundled sentences and dictionary.
@@ -153,7 +154,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
             else if (_problem != null)
               Expanded(
                 child: EmptyState(
-                  emoji: '😵',
+                  critter: CritterState.error,
                   title: 'No test this time',
                   body: _problem,
                   action: LimeButton(
@@ -164,7 +165,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
               )
             else if (qs == null)
               const Expanded(
-                child: Center(child: CircularProgressIndicator(color: C.lime)),
+                child: CritterLoading(label: 'Writing your test…'),
               )
             else if (_marked)
               Expanded(

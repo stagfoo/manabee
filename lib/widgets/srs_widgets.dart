@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../core/srs.dart';
 import '../theme.dart';
+import 'critter.dart';
 
 /// Anki's "12 + 3 + 20": new, learning, review, with the count the current
 /// card belongs to underlined.
@@ -148,13 +149,13 @@ class BigButton extends StatelessWidget {
 class DoneMessage extends StatelessWidget {
   const DoneMessage({
     super.key,
-    required this.icon,
+    this.critter = CritterState.empty,
     required this.title,
     required this.body,
     this.actions = const [],
   });
 
-  final IconData icon;
+  final CritterState critter;
   final String title;
   final String body;
   final List<Widget> actions;
@@ -167,7 +168,7 @@ class DoneMessage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 64, color: C.lime),
+            Critter(critter),
             const SizedBox(height: 16),
             Text(title, style: T.headlineLg, textAlign: TextAlign.center),
             if (body.isNotEmpty) ...[

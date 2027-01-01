@@ -58,7 +58,6 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mangas.isEmpty) {
       return GridScaffold(
         body: EmptyState(
-          emoji: '📚',
           title: 'Your shelf is empty',
           body:
               'Start with the free pack: the body, on old statues and a '

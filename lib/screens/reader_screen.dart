@@ -33,6 +33,7 @@ import '../services/ocr.dart';
 import '../services/speech.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/critter.dart';
 import 'conjugation_screen.dart';
 
 class ReaderScreen extends StatefulWidget {
@@ -585,7 +586,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
     if (m == null || m.chapters.isEmpty) {
       return const Scaffold(
         backgroundColor: Colors.black,
-        body: EmptyState(emoji: '🫥', title: 'Nothing to read'),
+        body: EmptyState(title: 'Nothing to read'),
       );
     }
     final chapterIndex = _chapterIndex.clamp(0, m.chapters.length - 1);
@@ -1406,7 +1407,7 @@ class _ChapterEnd extends StatelessWidget {
   Widget build(BuildContext context) => CustomPaint(
     painter: const GridPainter(),
     child: EmptyState(
-      emoji: '🎉',
+      critter: CritterState.happy,
       title: 'Chapter complete',
       body: 'Up next: ${next.title}',
       action: LimeButton(
@@ -1491,7 +1492,7 @@ class _PageState extends State<_Page> {
   @override
   Widget build(BuildContext context) {
     final size = _imageSize;
-    if (size == null) return const Center(child: CircularProgressIndicator());
+    if (size == null) return const CritterLoading();
     return LayoutBuilder(
       builder: (context, box) {
         // The page fits above the collapsed sheet, below the status bar.

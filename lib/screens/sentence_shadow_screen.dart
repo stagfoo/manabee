@@ -20,6 +20,7 @@ import '../services/shadow_audio.dart';
 import '../services/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/critter.dart';
 import '../widgets/srs_widgets.dart';
 import 'shadow_screen.dart';
 
@@ -220,7 +221,7 @@ class _SentenceShadowScreenState extends State<SentenceShadowScreen> {
         ),
       ),
       body: _all == null
-          ? const Center(child: CircularProgressIndicator())
+          ? const CritterLoading()
           : Column(
               children: [
                 _modes(),
@@ -390,7 +391,6 @@ class _SentenceShadowScreenState extends State<SentenceShadowScreen> {
     final next = _session?.nextLearningDue;
     if (next != null) {
       return DoneMessage(
-        icon: Icons.hourglass_top_rounded,
         title: 'Learning cards coming up',
         body:
             'The next is due in ${formatInterval(next.difference(DateTime.now()))}. '
@@ -399,9 +399,9 @@ class _SentenceShadowScreenState extends State<SentenceShadowScreen> {
     }
     final focusEmpty = _mode == kFocusMode && _pool.isEmpty;
     return DoneMessage(
-      icon: focusEmpty
-          ? Icons.search_off_rounded
-          : Icons.check_circle_outline_rounded,
+      critter: !focusEmpty && _answered > 0
+          ? CritterState.happy
+          : CritterState.empty,
       title: focusEmpty
           ? 'No sentences for your focus words'
           : _answered > 0
