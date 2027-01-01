@@ -4,7 +4,7 @@
   (stagfoo-design web/launch.html, by way of mp3sorter's copy). Keep the structure and class names:
   the Play listing builder (/design/play) reads them. Served from this folder (docs/site/) by the
   stagfoo-shop subsites build.
-  Screenshots: none yet. Real ones belong in a .shots section once they're on main (tk-03b0).
+  Screenshots: real ones from the app on Android (tk-03b0), full size in docs/play/screenshots/.
 --><html lang="en" data-mood="night">
 <head>
 <meta charset="utf-8">
@@ -51,7 +51,7 @@
                 background: radial-gradient(120% 90% at 30% 85%, color-mix(in srgb, var(--sf-accent) 16%, transparent), transparent 60%), var(--sf-surface); }
   .phone { position: absolute; right: 0; bottom: 0; width: 34%; border-radius: 28px; padding: 6px;
            background: #000; border: 2px solid #2E2E42; box-shadow: 0 24px 60px rgba(0,0,0,.6), 0 0 40px var(--sf-glow); }
-  .phone img { border-radius: 22px; aspect-ratio: 9 / 19.5; object-fit: cover; width: 100%; background: var(--sf-surface); }
+  .phone img { height: auto; border-radius: 22px; aspect-ratio: 1 / 2; object-fit: cover; width: 100%; background: var(--sf-surface); }
 
   .eyebrow { font: 700 12px/1.35 var(--sf-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--sf-ink-soft); }
   h2 { font: 800 clamp(28px, 4vw, 40px)/1.15 var(--sf-font-display); letter-spacing: -0.02em; margin: 8px 0 28px; }
@@ -72,10 +72,10 @@
                   background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); }
   .feature svg { width: 20px; height: 20px; }
 
-  /* 5 screenshots (none yet: see the note in the page): a row of phone screens that scrolls sideways on small screens (no h2: it isn't a copy section) */
+  /* 5 screenshots: a row of phone screens that scrolls sideways on small screens (no h2: it isn't a copy section) */
   .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
   .shots figure { margin: 0; flex: 0 0 min(220px, 60vw); scroll-snap-align: start; }
-  .shots img { border-radius: 22px; border: 2px solid var(--sf-rim); aspect-ratio: 9 / 19.5; object-fit: cover; width: 100%; background: var(--sf-surface); }
+  .shots img { height: auto; border-radius: 22px; border: 2px solid var(--sf-rim); aspect-ratio: 1 / 2; object-fit: cover; width: 100%; background: var(--sf-surface); }
   .shots figcaption { margin-top: 8px; font-size: 14px; color: var(--sf-ink-soft); }
 
   /* 6 private by design: the critter at rest, the promise in three lines, the privacy policy */
@@ -128,6 +128,7 @@
       <div class="art">
         <sf-critter3d name="manabee" size="230" mood="happy"></sf-critter3d>
       </div>
+      <div class="phone"><img src="screenshots/read.webp" width="720" height="1440" alt="A photo of the Great Buddha of Kamakura with Japanese notes on it, such as head, shoulder and knee"></div>
     </div>
   </section>
 
@@ -170,6 +171,14 @@
         <h3>A free pack: The body</h3><p>Four real photos from Japan, from the Great Buddha of Kamakura to a shiatsu shop sign, with 22 notes on body words: the Japanese, its reading and its meaning. Works offline, with each photographer credited.</p>
       </div>
     </div>
+  </section>
+
+  <section class="shots" aria-label="Screenshots">
+    <figure><img src="screenshots/sign.webp" width="720" height="1440" alt="A shop front with notes explaining the sign for a shiatsu clinic" loading="lazy"><figcaption>Signs, explained</figcaption></figure>
+    <figure><img src="screenshots/flashcard.webp" width="720" height="1440" alt="A flash card for okashi, sweets, with its reading and meaning" loading="lazy"><figcaption>Flash cards</figcaption></figure>
+    <figure><img src="screenshots/words.webp" width="720" height="1440" alt="The JLPT N5 word list, each word in English, romaji, furigana and kanji" loading="lazy"><figcaption>JLPT word lists</figcaption></figure>
+    <figure><img src="screenshots/test.webp" width="720" height="1440" alt="A practice question asking how the word for time is read" loading="lazy"><figcaption>Practice tests</figcaption></figure>
+    <figure><img src="screenshots/game.webp" width="720" height="1440" alt="Kanji Chain: a slingshot that fires one kanji part at another" loading="lazy"><figcaption>Kanji Chain</figcaption></figure>
   </section>
 
   <section aria-labelledby="private">

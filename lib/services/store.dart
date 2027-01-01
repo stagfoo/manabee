@@ -256,8 +256,12 @@ class Library extends ChangeNotifier {
   }
 
   /// The commonplace book for JLPT [level], filled with [entries]. Made
-  /// the first time; importing again only adds what's missing, so nothing
-  /// already studied is reset.
+  /// the first time; importing again adds what's missing, so nothing already
+  /// studied is reset.
+  ///
+  /// It also drops what was never on the list: until 1.0.44 a pack held every
+  /// word spelled like a listed one (ペン as the P.E.N. club, tk-03b0). Only
+  /// words of this level that were never studied, focused or met on a page go.
   Manga addJlptPack(String level, List<Entry> entries) {
     final id = 'jlpt-$level';
     final existing = mangas.where((m) => m.id == id);
@@ -265,6 +269,24 @@ class Library extends ChangeNotifier {
         ? existing.first
         : Manga(id: id, title: 'JLPT $level', commonplace: true);
     if (existing.isEmpty) mangas.add(book);
+    final listed = {for (final e in entries) Word.idFor(id, e): e};
+    words.removeWhere(
+      (w) =>
+          w.mangaId == id &&
+          w.entry.jlpt == level &&
+          !listed.containsKey(w.id) &&
+          !w.focus &&
+          w.context.isEmpty &&
+          w.review.isNew &&
+          w.kanjiReview.isNew &&
+          w.speaking.isNew,
+    );
+    // The same spelling can hold another word's meaning: put it right, and
+    // keep how far it's been learned.
+    for (final (i, w) in words.indexed) {
+      final e = listed[w.id];
+      if (e != null && w.mangaId == id) words[i] = w.withEntry(e);
+    }
     final have = {for (final w in words) w.id};
     final start = DateTime.now();
     for (final (i, e) in entries.indexed) {

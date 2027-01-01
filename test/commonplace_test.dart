@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:manabee/core/srs.dart';
 import 'package:manabee/main.dart';
 import 'package:manabee/models.dart';
 import 'package:manabee/services/dictionary.dart';
@@ -126,5 +127,38 @@ void main() {
     lib.wordsFor(book.id).first.focus = false;
     lib.focusNext(mangaId: book.id, count: 1);
     expect(lib.wordsFor(kFocusDeck).single.entry.word, '食べる');
+  });
+
+  test('importing a pack again puts wrong words right', () {
+    Entry e(String w, String r, String means) => Entry(
+      word: w,
+      reading: r,
+      jlpt: 'N5',
+      senses: [
+        Sense(glosses: [means], partsOfSpeech: const []),
+      ],
+    );
+    final due = DateTime(2027);
+    final lib = Library(MemoryStorage());
+    final book = lib.addJlptPack('N5', [
+      e('ペン', 'ペン', 'P.E.N. club'),
+      e('父', 'かぞ', 'father'),
+      e('下番', 'かばん', 'going off duty'),
+    ]);
+    Word find(String r) =>
+        lib.wordsFor(book.id).singleWhere((w) => w.entry.reading == r);
+    find('ペン').review = ReviewState(reps: 3, due: due);
+    find('かばん').review = ReviewState(reps: 1, due: due);
+
+    lib.addJlptPack('N5', [e('ペン', 'ペン', 'pen'), e('父', 'ちち', 'father')]);
+
+    // The meaning is right now, and what was learned is kept.
+    expect(find('ペン').entry.senses.first.glosses, ['pen']);
+    expect(find('ペン').review.reps, 3);
+    // Never studied and not on the list: gone. Studied: left alone.
+    expect(
+      lib.wordsFor(book.id).map((w) => w.entry.reading),
+      unorderedEquals(['ペン', 'かばん', 'ちち']),
+    );
   });
 }

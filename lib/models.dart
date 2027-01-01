@@ -431,6 +431,22 @@ class Word {
     DateTime? added,
   }) : added = added ?? DateTime.now();
 
+  /// The same saved word, progress and all, with [entry] as its meaning.
+  Word withEntry(Entry entry) => Word(
+    id: id,
+    mangaId: mangaId,
+    entry: entry,
+    context: context,
+    bubbleId: bubbleId,
+    surface: surface,
+    form: form,
+    focus: focus,
+    review: review,
+    kanjiReview: kanjiReview,
+    speaking: speaking,
+    added: added,
+  );
+
   /// Stable per manga and dictionary form, so saving the same word twice
   /// from the same book is a no-op rather than a duplicate card.
   static String idFor(String mangaId, Entry e) =>

@@ -49,8 +49,13 @@ The camera is for photographing pages to read; the microphone is for recording y
 - Can users request deletion? Everything is on the device; uninstalling deletes it. No account exists.
 - Permissions: INTERNET (opt-in English search), CAMERA (page photos), RECORD_AUDIO (shadowing), ACCESS_NETWORK_STATE (added by the audio library).
 
+## Graphics
+
+- Icon: `icon-512.png`, the pinned critter (207415), as on the launcher.
+- Feature graphic: `feature-graphic.png`.
+- Phone screenshots, in this order: `screenshots/01-read.png` to `06-game.png`, 1080x2160, from the app on Android 15 with the free pack (CC0 photos) and the N5 list. Taken 1 Jan 2027 (tk-03b0).
+
 ## Still needed before a Play upload
 
-- **App icon**: the launcher icon is still the flat 2D bee, not a render of the pinned seed 207415 critter. The pose is Al's to choose (stagfoo-design tool), so it was left alone.
-- **Screenshots**: real ones are waiting on manabee-09's screenshot harness reaching main. Then the Play listing builder (`node tool/play-assets.mjs manabee` in stagfoo-design) can make the graphics.
+- **Al's go**, for closed testing first.
 - **Monetisation**: none. Pricing is undecided and the app has no payments.

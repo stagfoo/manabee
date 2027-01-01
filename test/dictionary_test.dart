@@ -115,7 +115,8 @@ void main() {
 
   test('a JLPT level, as a pack', () async {
     final n5 = await dict.jlptWords('N5');
-    expect(n5.length, greaterThan(800));
+    // One entry per listed word: the list has about 700.
+    expect(n5.length, inInclusiveRange(650, 720));
     expect(n5.every((e) => e.jlpt == 'N5'), isTrue);
     final words = n5.map((e) => e.word).toSet();
     expect(words, containsAll(['食べる', '学校', '月曜日']));
@@ -128,6 +129,29 @@ void main() {
       expect(n5.skip(firstRare).every((e) => !e.common), isTrue);
     }
     expect(await dict.jlptWords('N9'), isEmpty);
+  });
+
+  test('a JLPT pack holds the word the list means, and only that', () async {
+    final n5 = await dict.jlptWords('N5');
+    String? means(String word, String reading) => n5
+        .where((e) => e.word == word && e.reading == reading)
+        .map((e) => e.senses.first.glosses.first)
+        .join('|');
+    expect(means('ペン', 'ペン'), 'pen');
+    expect(means('コップ', 'コップ'), startsWith('glass'));
+    expect(means('かばん', 'かばん'), 'bag');
+    expect(means('コート', 'コート'), 'coat');
+    expect(means('父', 'ちち'), 'father');
+    expect(means('上手', 'じょうず'), 'skillful');
+    // No other entry spelled the same way.
+    for (final word in ['ペン', '父', '上手', '一番', '橋']) {
+      expect(n5.where((e) => e.word == word), hasLength(1), reason: word);
+    }
+    final all = [
+      for (final l in ['N5', 'N4', 'N3', 'N2', 'N1'])
+        ...await dict.jlptWords(l),
+    ];
+    expect(all.length, inInclusiveRange(7500, 8131));
   });
 
   test('real dictionary verbs conjugate, and every form traces back', () async {
