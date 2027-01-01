@@ -27,6 +27,7 @@ import '../services/store.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/confetti.dart';
+import '../widgets/critter.dart';
 import '../widgets/srs_widgets.dart';
 
 class FlashcardsScreen extends StatefulWidget {
@@ -256,7 +257,6 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     final nextLearning = _session.nextLearningDue;
     if (nextLearning != null) {
       return DoneMessage(
-        icon: Icons.hourglass_top_rounded,
         title: 'Learning cards coming up',
         body:
             'The next is due in ${formatInterval(nextLearning.difference(now))}. '
@@ -275,7 +275,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       }
     }
     final message = DoneMessage(
-      icon: Icons.check_circle_outline_rounded,
+      critter: _answered > 0 ? CritterState.happy : CritterState.empty,
       title: deck.isEmpty
           ? _skill == CardSkill.reading
                 ? 'No kanji words in this deck'

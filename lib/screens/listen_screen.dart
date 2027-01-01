@@ -321,7 +321,6 @@ class _ListenScreenState extends State<ListenScreen> {
       ),
       body: w == null
           ? const EmptyState(
-              emoji: '🎧',
               title: 'No words yet',
               body: 'Save words while reading and they become a playlist here.',
             )

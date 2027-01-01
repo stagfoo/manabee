@@ -10,6 +10,7 @@ import '../models.dart';
 import '../services/dictionary.dart';
 import '../services/store.dart';
 import '../theme.dart';
+import 'critter.dart';
 
 /// The library and dictionary, reachable from any widget below the app.
 class AppScope extends InheritedNotifier<Library> {
@@ -83,8 +84,10 @@ class GridScaffold extends StatelessWidget {
       floatingActionButton: floatingActionButton,
       body: CustomPaint(
         painter: const GridPainter(),
+        // The bottom too: with three-button navigation the last button on a
+        // full-screen page would sit under the system's. Inside the shell
+        // the tab bar already takes that space, so nothing moves there.
         child: SafeArea(
-          bottom: false,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -481,17 +484,18 @@ class WordRow extends StatelessWidget {
   }
 }
 
-/// Simple centred message for empty lists.
+/// A centred message with the critter: empty lists, finished games, problems.
+/// Scrolls when the screen is too short for it.
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
-    required this.emoji,
+    this.critter = CritterState.empty,
     required this.title,
     this.body,
     this.action,
   });
 
-  final String emoji;
+  final CritterState critter;
   final String title;
   final String? body;
   final Widget? action;
@@ -499,12 +503,12 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 56)),
+            Critter(critter),
             const SizedBox(height: 16),
             Text(title, style: T.headlineMd, textAlign: TextAlign.center),
             if (body != null) ...[

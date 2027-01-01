@@ -15,6 +15,7 @@ import '../services/speech.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/confetti.dart';
+import '../widgets/critter.dart';
 import 'study_screen.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -115,7 +116,6 @@ class _QuizScreenState extends State<QuizScreen> {
             if (_questions.isEmpty)
               const Expanded(
                 child: EmptyState(
-                  emoji: '🤔',
                   title: 'Not enough words',
                   body: 'Save a few more words with different meanings.',
                 ),
@@ -125,7 +125,7 @@ class _QuizScreenState extends State<QuizScreen> {
                 child: Stack(
                   children: [
                     EmptyState(
-                      emoji: _score == _questions.length ? '🏆' : '🎉',
+                      critter: CritterState.happy,
                       title: '$_score of ${_questions.length} right',
                       action: LimeButton(
                         label: 'Play again',

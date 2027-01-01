@@ -35,7 +35,7 @@ class MangaScreen extends StatelessWidget {
     if (m == null) {
       return GridScaffold(
         onBack: () => Navigator.maybePop(context),
-        body: const EmptyState(emoji: '🫥', title: 'This manga was removed'),
+        body: const EmptyState(title: 'This manga was removed'),
       );
     }
     final w = MediaQuery.sizeOf(context).width;

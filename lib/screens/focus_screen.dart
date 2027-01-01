@@ -175,7 +175,6 @@ class _FocusScreenState extends State<FocusScreen> {
                   )
                 : shown.isEmpty
                 ? const EmptyState(
-                    emoji: '🎯',
                     title: 'No words yet',
                     body:
                         'Save words while reading, or add them to a '
